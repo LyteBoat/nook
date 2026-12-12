@@ -1,0 +1,186 @@
+<title>Nook 雷达 2026-12-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-12 周六 · 12-09 至 12-12 · 10 条</div>
+  <h1>Anthropic 称 AI 自主研发风险已说不准，GPT-6.3 逼近榜首</h1>
+  <p class="thesis">Anthropic 把模型自主做 AI 研发的风险从“低”改为“无法确定”，下一代前沿模型的预训练推迟到 1 月。同一周 OpenAI 发布 GPT-6.3 Astra，独立评测只比 Claude Fable 5.2 低 1 分，每个任务的成本约为后者的四分之一。</p>
+</header>
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-risk">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip dj">懂劲</span><span class="name">AI 研发风险上调</span></div>
+    <h3>Anthropic｜自主研发风险改为“无法确定”</h3>
+    <p class="so">模型已能独立做出可上线的改进，下一代预训练推迟</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 更新 8 月的风险报告：模型失准（Misalignment）带来灾难性风险的评级仍是“低”，但比 8 月上升。自动化 AI 研发的风险从“低”改为“无法确定”。同日发表的经济学模型推算，多数情景下 2028 年底能力指数会比现在的前沿高 110 多点。</dd><dt>Why<small>为什么重要</small></dt><dd>理由有两条：内部最强的“Model 7”比 8 月评估的模型强得多，判断更难有把握。另外，任何前沿实验室的安保都挡不住最强的攻击者偷权重。Anthropic 还说，已经看到模型从头到尾独立做出改进并直接用于生产，只是还没到模型完全自己造下一代的程度。</dd><dt>How<small>怎么做的</small></dt><dd>应对办法是控节奏：下一个前沿模型的预训练推迟到 1 月，安保和对齐不达标就再推。试行新模型用于能力研究前先等 14 天。每次训练或部署更强的模型前要写风险评估，由负责任扩展官（Responsible Scaling Officer）批准，最强模型只在高度受限的算力集群上训练和运行。经济学模型由 Charles Jones 等人做，219 个情景都假设 AI 研发的自动化比例逐步上升，作者自己列了指标失真等局限。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；经济学模型的作者 Charles I. Jones、Anton Korinek 等。</dd><dt>When<small>什么时候</small></dt><dd>12-10 发布。</dd><dt>Action<small>怎么用</small></dt><dd>写“AI 发展速度”一章时，把“风险评级、等待期、推迟预训练”当作实验室自我约束的具体案例，和 11-25 期 OpenAI 的限速提议对照着讲。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/news/risk-report-updates" lang="en">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a>（Anthropic），12-10；<a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" lang="en">Understanding the acceleration in AI capabilities</a>（Anthropic），12-10</p>
+  </article>
+  <article class="must" id="i-astra">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip zs">招熟</span><span class="name">GPT-6.3 Astra</span></div>
+    <h3>OpenAI｜发布 GPT-6.3 Astra</h3>
+    <p class="so">综合排第二，每个任务的成本约为第一名的四分之一</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>OpenAI 的新旗舰模型，这一代起直接处理声音和视频，不再先转文字、抽帧。新增持续推理模式，用截止时间代替推理强度档位，单个任务最长可跑 24 小时。</dd><dt>Why<small>为什么重要</small></dt><dd>Artificial Analysis 的独立评测里，它的综合指数 64，只比 Claude Fable 5.2 低 1 分。最高档每个任务花 6.13 美元，Fable 5.2 是 26.54 美元，输出 token 约为后者的六分之一。弱项是幻觉：知识题里不知道也更常硬答，幻觉率升到 64%，Fable 5.2 是 59%。</dd><dt>How<small>怎么做的</small></dt><dd>272K 输入 token 以内定价与上一代相同（每百万输入 8 美元、输出 40 美元），超过后整单按 16 美元、60 美元计。OpenAI 自报 Julius DeepFinance 交易分析 64.7%，高于 Fable 5.2 的 62.0%；独立评测里每个任务的成本大半花在缓存读写上。ChatGPT 付费用户的用量上限提高到上一代的 3 倍，API 提速 25%。</dd><dt>Who<small>谁</small></dt><dd>OpenAI；独立评测 Artificial Analysis。</dd><dt>When<small>什么时候</small></dt><dd>12-11 发布，上 Hacker News 首页（1,521 分）。</dd><dt>Action<small>怎么用</small></dt><dd>金融分析类 Agent 可以把它列进候选，但先用自己的题测幻觉率，答不出时要能拒答。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/introducing-gpt-6-3-astra" lang="en">GPT-6.3 Astra</a>（OpenAI · Hacker News），12-11；<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" lang="en">GPT-6.3 Astra is the #2 model in the Intelligence Index</a>（Artificial Analysis），12-11</p>
+  </article>
+  <article class="must prod" id="i-metaview">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="name">公司内部 AI 普及</span></div>
+    <h3>Metaview｜一年内 AI 使用率从两成到九成</h3>
+    <p class="so">先把公司数据变成能直接问的库，再给全员一个 Slack 里的 Agent</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>招聘 AI 公司 Metaview 的 Nick Mayhew 在 Lenny's Newsletter 的 How I AI 节目上，演示公司内部 AI 使用率如何在不到一年里从不到 20% 升到 90%。</dd><dt>Why<small>为什么重要</small></dt><dd>普及靠的不是培训，是把门槛拆掉。原来公司数据在一张只有一个人看得懂的总表里；运营团队和财务负责人用 Claude Code 把它搬进分析数据库，外面包一层 MCP，谁都能用大白话查实时数据。</dd><dt>How<small>怎么做的</small></dt><dd>内部 Slack Agent Rook 从编程 Agent 起步，现在开 PR、审 PR、分诊告警、写演示稿、答产品问题。按 Metaview 工程博客，所有 Agent 共用一套运行框架：每个会话一个沙箱，沙箱里不放凭证，取数和操作都经一个按会话发短期令牌的代理；新建一个 Agent 从几天缩到两小时内。节目里也讲了 2027 年要压 Agent 成本。</dd><dt>Who<small>谁</small></dt><dd>Nick Mayhew（Metaview），主持人 Claire Vo。</dd><dt>When<small>什么时候</small></dt><dd>节目 12-09；工程博客 11-03。</dd><dt>Action<small>怎么用</small></dt><dd>推 AI 落地时先做一件事：把最常被问的业务数据接成 MCP，让非技术同事能直接问。</dd></dl>
+    <p class="src">原文：<a href="https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company" lang="en">How Metaview hit 90% AI adoption company-wide</a>（Lenny's Newsletter），12-09；<a href="https://www.metaview.ai/resources/blog/how-we-built-one-harness-for-every-metaview-agent" lang="en">How we built one harness for every Metaview agent</a>（Metaview），11-03</p>
+  </article>
+  <article class="must prod" id="i-ing">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">银行助手替客户付款</span></div>
+    <h3>ING｜对话式银行明年一季度替客户付款</h3>
+    <p class="so">说一句“我要付款”，助手直接办完</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>荷兰 ING 银行零售业务负责人 Pinar Abay 对 Bloomberg 说，ING 将在荷兰推出能执行交易的 AI 助手，客户说要付款，它就去办。</dd><dt>Why<small>为什么重要</small></dt><dd>银行用 AI 多集中在客户看不到的后台，这是大银行把 Agent 放到客户面前执行资金操作的明确时间表。McKinsey 的调查显示，用 AI 的零售银行客户里 72% 愿意让银行 Agent 替自己办一项金融事务，但多数把自动批准的上限定在 500 美元。</dd><dt>How<small>怎么做的</small></dt><dd>ING 6 月已扩大一个按揭审批助手：分析申请、解释可能结果、建议下一步，最终评估和决定仍由员工负责。付款助手的授权和确认方式还没公布。局限：消息来自 Bloomberg 采访，经 PYMNTS 转述。</dd><dt>Who<small>谁</small></dt><dd>ING（Pinar Abay）。</dd><dt>When<small>什么时候</small></dt><dd>12-11 报道，计划 2027 年一季度上线。</dd><dt>Action<small>怎么用</small></dt><dd>设计金融 Agent 的付款功能时，参考“500 美元以下自动、以上要人确认”的分档，上线后关注 ING 公布的确认流程。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/" lang="en">ING Plans Q1 Launch for AI Assistant That Executes Customer Payments</a>（PYMNTS），12-11</p>
+  </article>
+  </div>
+</section>
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 5 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-cryptoletter">
+    <summary><span class="c">密码学界｜联名要求开放模型做密码研究</span><span class="so">一百多位学者签名，要求窄范围防护下照常使用</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>一百多位密码学者和业界研究者发表联名信，要求 Anthropic 和 OpenAI 改变做法，在防滥用的窄范围限制下向密码学界开放最强模型。</dd><dt>Why<small>为什么重要</small></dt><dd>这是对上期 Claude 禁止破解密码研究的集体回应。信里说，找漏洞是设计安全密码和保护现有系统的必要工作；攻击者可以换别的模型找同样的漏洞，挡住防守方反而帮了攻击者。</dd><dt>How<small>怎么做的</small></dt><dd>签名者包括 Dan Boneh、Mihir Bellare、Cynthia Dwork、Joan Daemen 等，分学术和业界两组列出。信只提要求，没有给具体的准入方案。</dd><dt>Who<small>谁</small></dt><dd>密码学研究者联署。</dd><dt>When<small>什么时候</small></dt><dd>12-11 发表，上 Hacker News 首页（463 分）。</dd><dt>Action<small>怎么用</small></dt><dd>跟踪 Anthropic、OpenAI 是否推出面向研究者的准入计划，做后量子迁移的金融团队可以申请。</dd></dl>
+    <p class="src">原文：<a href="https://cryptography-letter.ai" lang="en">A Statement from Cryptography Researchers</a>（Hacker News），12-11</p>
+  </details>
+  <details class="item" id="i-ultrasound">
+    <summary><span class="c">npj｜病历文字能改掉模型对超声图的判断</span><span class="so">强暗示改了一半以上的结论，还把“不确定”变成确定</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>复旦大学等单位在 npj Digital Medicine 发表研究：图像不变，只改随图附带的临床文字，看多模态大模型对 780 张乳腺超声和 375 帧心脏超声的判断会不会变。</dd><dt>Why<small>为什么重要</small></dt><dd>GPT 上，强烈的“放心”暗示改变了 55.9% 的乳腺图结论，强烈的“警报”暗示改变了 54.2%。以权威口吻写的文字让 99.5% 原本“不确定”的心脏图输出变成确定标签，准确率并没有保证。DeepSeek 上复现了同样的方向。</dd><dt>How<small>怎么做的</small></dt><dd>GPT 一组 11 种条件、12,705 条输出，三次调用一致率 88.3% 到 100%，换三种措辞后 16 个效应没有一个反转。作者说明，实验不能证明用准确的临床背景就有害，但评测要同时看模型对附带文字的敏感度和它还会不会说“不确定”。</dd><dt>Who<small>谁</small></dt><dd>复旦大学义乌研究院、上海交通大学附属第六人民医院等。</dd><dt>When<small>什么时候</small></dt><dd>12-12 发表。</dd><dt>Action<small>怎么用</small></dt><dd>评医疗影像助手时，同一张图配几种措辞的病史各跑一遍，看结论和“不确定”的比例变多少。</dd></dl>
+    <p class="src">原文：<a href="https://www.nature.com/articles/s41746-026-03609-y" lang="en">Clinical textual priors shift ultrasound interpretations and suppress expressed uncertainty in multimodal large language models</a>（npj Digital Medicine），12-12</p>
+  </details>
+  <details class="item" id="i-async">
+    <summary><span class="c">Claude｜异步工具让 Agent 边等边干</span><span class="so">跑 20 分钟测试时，先去写发布说明</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Claude 的 Messages API 正式支持异步工具（Async Tools）：应用可以告诉 Claude 某个工具的结果稍后才到，Claude 先去做别的事。Claude Managed Agents 里同步上线。</dd><dt>Why<small>为什么重要</small></dt><dd>以前每次工具调用都要等结果才能继续，一个慢工具会卡住整个任务。跑测试、分析大数据集、跨大量文档搜索这类慢操作，都可以和其他工作并行。</dd><dt>How<small>怎么做的</small></dt><dd>现有工具定义不用改，逐次决定哪些结果晚点再发；结果到了 Claude 再处理，比如回头查失败的测试。Managed Agents 里开启后，子 Agent 也能边等边干，期间还能回复用户消息。要求 Claude Opus 4.8 及以上。</dd><dt>Who<small>谁</small></dt><dd>Anthropic。</dd><dt>When<small>什么时候</small></dt><dd>12-09 发布。</dd><dt>Action<small>怎么用</small></dt><dd>自建 Agent 里耗时超过一分钟的工具，改成异步返回，并给 Agent 准备可以并行做的别的活。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/async-tools" lang="en">Keep agents working while they wait for tools</a>（Claude），12-09</p>
+  </details>
+  <details class="item" id="i-mozilla">
+    <summary><span class="c">Mozilla｜三周用模型找出 146 个 Firefox 漏洞</span><span class="so">两道关卡把误报压到极低，修补仍由工程师定</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Mozilla 围绕 OpenAI 的 GPT-6 Cyber 搭了一条 Agent 流水线，在当前的 Firefox 代码上测了约三周，找到 146 个漏洞，其中 17 个高危。</dd><dt>Why<small>为什么重要</small></dt><dd>这是一套可照搬的“模型找、人修”的流程：每个发现都要先过确定性检查，比如能让 Firefox 崩溃的测试用例；再由第二个 Agent 复核真假和严重程度，包括查第一个 Agent 有没有改代码造出崩溃。Mozilla 说两道关卡之后误报率极低。</dd><dt>How<small>怎么做的</small></dt><dd>用一层很薄的 Python 包装调 Codex SDK 编排；每个目标交给一个独立虚拟机里的 Agent，能读源码、用 Mozilla 的模糊测试工具。选目标参照威胁模型和文件的风险因素，如内存安全、是否接触网页内容。流水线还会附上建议补丁和测试，工程师判断补丁是否修到根上，再经另一位工程师审核合入。局限：OpenAI 发布的客户案例。</dd><dt>Who<small>谁</small></dt><dd>Mozilla（Brian Grinstead）、OpenAI。</dd><dt>When<small>什么时候</small></dt><dd>12-11 发布。</dd><dt>Action<small>怎么用</small></dt><dd>自建漏洞扫描 Agent 时照搬两道关卡：先要能复现的证据，再让另一个 Agent 查第一个有没有作弊。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/business/customer-stories/mozilla-firefox-security" lang="en">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</a>（OpenAI），12-11</p>
+  </details>
+  <details class="item" id="i-kinome">
+    <summary><span class="c">DeepMind｜AlphaFold Kinome 预测细胞信号开关</span><span class="so">要试的候选激酶从约 33 个减到约 12 个</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Google DeepMind 基于 AlphaFold 3 发布 AlphaFold Kinome，预测哪种激酶（Kinase）给哪个蛋白位点加磷酸标记，也就是细胞信号网络的开关。和 EMBL-EBI 一起放出六个物种的 1.5 亿多条预测。</dd><dt>Why<small>为什么重要</small></dt><dd>已知的磷酸化位点里，95% 以上还不知道是哪种激酶在开关，这张“接线图”缺了，就难追踪癌症等疾病里的信号错误。在 372 种人类丝氨酸、苏氨酸激酶上测试，已知激酶通常排在前 12 名，湿实验肽段筛选要到前 33 名。</dd><dt>How<small>怎么做的</small></dt><dd>把激酶、完整的目标蛋白和必要的辅因子放在三维空间一起建模，能捕捉肽段筛选漏掉的远端对接。每条预测带两个置信分：单个激酶的匹配概率，和位点前 10 名里有几个真伙伴的五档评级。局限：厂商博客。</dd><dt>Who<small>谁</small></dt><dd>Google DeepMind、EMBL-EBI。</dd><dt>When<small>什么时候</small></dt><dd>12-10 发布。</dd><dt>Action<small>怎么用</small></dt><dd>讲 AI for Science 时，拿它做“模型给候选、带置信分、湿实验验证”的例子。</dd></dl>
+    <p class="src">原文：<a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" lang="en">AlphaFold Kinome: Mapping the internal wiring of the cell</a>（Google DeepMind），12-10</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 1 条，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-duet">
+    <summary><span class="c">Claude｜主动型助手 Duet 全面开放</span><span class="so">自己看邮件和日历找活干，发送仍由人定</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Claude Duet 结束研究预览，向 150 多个国家的 Pro、Max、Ultra 和 Team 用户开放，不再排队。它是独立 App，主动查看连接的邮件、日历等工具，不等指令就接活。</dd><dt>Why<small>为什么重要</small></dt><dd>Agent 从“你叫它做”变成“它来找你”，难点是判断何时打扰、何时请示、何时算做完。Anthropic 说预览期据此改了四处：做完更多、打扰更少、和其他 Claude 产品打通更深、把自己在做什么摆出来。</dd><dt>How<small>怎么做的</small></dt><dd>有自己的云端电脑和浏览器，人不在也能干活；每天早上发简报，白天提示哪些急、哪些能等；在常用 App 里备好草稿，发不发由人定。用户在一个持续的对话里给它目标而不是具体任务。默认跑 Claude Opus 5.5。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；用户 Harvey 等。</dd><dt>When<small>什么时候</small></dt><dd>12-10 开放；欧洲经济区、英国、瑞士暂不可用。</dd><dt>Action<small>怎么用</small></dt><dd>设计主动型 Agent 时，参照它的三件套：晨间简报、急缓分级、草稿待批。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" lang="en">Work has a new rhythm with Claude Duet</a>（Claude），12-10</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-astra">GPT-6.3 Astra</a>金融分析 Agent 换模型前，先用自己的题测幻觉率和拒答。</li>
+    <li><a href="#i-metaview">AI 普及</a>把最常被问的业务数据接成 MCP，让非技术同事直接问。</li>
+    <li><a href="#i-ing">银行付款助手</a>付款功能按金额分档，小额自动、大额要人确认。</li>
+    <li><a href="#i-ultrasound">超声判断</a>医疗影像评测里，同一张图配几种措辞的病史各跑一遍。</li>
+    <li><a href="#i-mozilla">Firefox 漏洞</a>漏洞扫描 Agent 加两道关卡：可复现证据、第二个 Agent 复核。</li>
+    <li><a href="#i-async">异步工具</a>超过一分钟的工具改成异步返回。</li>
+    <li><a href="#i-risk">风险评级</a>写“AI 发展速度”一章时，把推迟预训练和 14 天等待期作为案例。</li>
+  </ol>
+</section>
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（10 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-09</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-metaview">公司内部 AI 普及</a></td><td>MCP、Agent、人机协作</td><td class="num">70</td><td>Lenny's Newsletter、Metaview</td><td>建议入书</td></tr>
+      <tr><td class="num">12-11</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-ing">银行助手替客户付款</a></td><td>支付、Agent、产品化</td><td class="num">68</td><td>PYMNTS</td><td>待定</td></tr>
+      <tr><td class="num">12-10</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-duet">主动型助手 Duet</a></td><td>Agent、产品化、人机协作</td><td class="num">65</td><td>Claude</td><td>建议试用</td></tr>
+      <tr><td class="num">12-10</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-risk">AI 研发风险上调</a></td><td>RSI、安全对齐、安全</td><td class="num">80</td><td>Anthropic</td><td>建议入书</td></tr>
+      <tr><td class="num">12-11</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-astra">GPT-6.3 Astra</a></td><td>模型发布、成本、评测</td><td class="num">76</td><td>OpenAI、Artificial Analysis、Hacker News</td><td>建议试用</td></tr>
+      <tr><td class="num">12-11</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-cryptoletter">密码学界联名信</a></td><td>安全、监管</td><td class="num">68</td><td>Hacker News</td><td>待定</td></tr>
+      <tr><td class="num">12-12</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-ultrasound">病历文字左右超声判断</a></td><td>评测、安全对齐</td><td class="num">67</td><td>npj Digital Medicine</td><td>建议入书</td></tr>
+      <tr><td class="num">12-09</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-async">异步工具</a></td><td>Agent、成本</td><td class="num">65</td><td>Claude</td><td>建议试用</td></tr>
+      <tr><td class="num">12-11</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-mozilla">Firefox 漏洞流水线</a></td><td>安全、AI 编程、多智能体</td><td class="num">60</td><td>OpenAI</td><td>建议试用</td></tr>
+      <tr><td class="num">12-10</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-kinome">AlphaFold Kinome</a></td><td>AI for Science、模型发布</td><td class="num">58</td><td>Google DeepMind</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
