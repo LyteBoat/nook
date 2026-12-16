@@ -1,0 +1,209 @@
+<title>Nook 雷达 2026-12-16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-16 周三 · 12-12 至 12-16 · 13 条</div>
+  <h1>单项分数好看不等于能交付，整份 CT 报告八成出大错</h1>
+  <p class="thesis">RadAIBench 让 5 个模型各写 70 份完整 CT 报告，最好的 GPT-6.3 Astra 也有 81.4% 带重大错误。Anthropic 提出立法，把独立评测员派驻进前沿实验室。OpenAI 测得头部企业人均用量是中位企业的 8.1 倍，Anthropic 测得 AI 暴露行业的生产率增速多 6 个百分点。</p>
+</header>
+
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-radaibench">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip zs">招熟</span><span class="ind">医疗</span><span class="name">RadAIBench 完整 CT 报告测试</span></div>
+    <h3>RadAIBench｜测得整份 CT 报告八成带重大错误</h3>
+    <p class="so">单项检查得高分，不代表能独立出报告</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>放射科医生搭的独立基准 RadAIBench 测了 8 个模型、356 份影像。让 4 个前沿模型和 NVIDIA 的三维专用模型 NV-Reason-CT 各写 70 份完整 CT 报告，带至少一处重大错误的比例在 81.4% 到 95.7% 之间，最好的 GPT-6.3 Astra 只有 13 份没有重大错误。</dd><dt>Why<small>为什么重要</small></dt><dd>同一批扫描上，6 项检查清单的 AUC 有 0.79 到 0.86；写成整份报告，每份平均漏掉 1.4 到 1.9 个清单外需要处理的发现。文中还引述 11 月 AJR 的一项独立审计：Stanford 三维 CT 模型 Merlin 的 50 份报告里 31 份有重大错误。医疗影像产品只报单项指标，会高估可交付的程度。</dd><dt>How<small>怎么做的</small></dt><dd>每个模型读 48 张轴位切片拼成的 12 张接触图，推理强度设 High，看不到原报告；再由 Claude Opus 5.5 当评审，对照放射科医生的原报告找漏诊、虚构发现和定位错误。推理强度从 Low 调到 High，GPT-6.3 Astra 的无错报告从 11 份升到 13 份，其余三个前沿模型没有变化。局限：评审是模型，作者注明它会漏判；通用模型读的是二维切片，不是完整三维影像。</dd><dt>Who<small>谁</small></dt><dd>Dr Mark Bekhit，放射科医生，独立搭建并盲评。</dd><dt>When<small>何时</small></dt><dd>12-16 发文，基准 12-12 重跑；独立基准，未经同行评审。</dd><dt>Action<small>行动建议</small></dt><dd>评估影像类功能时加一组整份报告测试，对照医生原报告单列重大错误率；对外材料不只引单项 AUC。</dd></dl>
+    <p class="src">原文：<a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" lang="en">Are Radiologists Out of a Job? I Tested 8 AI Models to Find Out</a>（RadAIBench，经 Hacker News），12-16</p>
+  </article>
+  <article class="must" id="i-ivo">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip sm">神明</span><span class="name">Anthropic 派驻评测员立法原则</span></div>
+    <h3>Anthropic｜提出派驻独立评测员的七条立法原则</h3>
+    <p class="so">前沿模型的外部监督有了具体做法</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 主张立法要求前沿开发者接受独立核查机构（Independent Verification Organization，IVO）派驻，既评模型风险，也评开发者的安全做法，希望 2027 年通过。适用对象按 AI 收入或研发支出划线，覆盖训练算力超过 10²⁵ FLOPs 的模型。</dd><dt>Why<small>为什么重要</small></dt><dd>外部评测从发布前抽查变成驻场常态，评测方的访问权接近内部安全团队。前一天美国参议院两党提出 Frontier Model Visibility Act，要求年收入 5 亿美元以上的闭源前沿开发者每季度向商务部报告模型能力，72 小时内报告重大威胁事件（据 PYMNTS 转述新闻稿）。</dd><dt>How<small>怎么做的</small></dt><dd>七条原则：只盯失控、自动化 AI 研发、生物武器、网络攻击和权重安全五类灾难性风险，先查前两类；IVO 自己出风险判断；政府可依据结论介入；访问权大致等同内部安全人员；报告公开；IVO 独立于被评方；政策扶持这个行业。局限：Anthropic 承认 10²⁵ FLOPs 门槛不完美，合格的 IVO 也不够。</dd><dt>Who<small>谁</small></dt><dd>Anthropic，已派驻 METR 团队。它既是提议方，也是被监管对象。</dd><dt>When<small>何时</small></dt><dd>12-15；政策主张，不是法案。参议院法案 12-14 提出。</dd><dt>Action<small>行动建议</small></dt><dd>跟踪两份文本的门槛条款，判断合作的模型供应商是否落在范围内。供应商评估问卷再加一问：是否接受第三方驻场评测，报告是否公开。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" lang="en">Policy principles for embedding independent evaluators in frontier AI companies</a>（Anthropic News），12-15；<a href="https://www.pymnts.com/news/artificial-intelligence/2026/senate-bill-would-give-washington-power-to-pause-frontier-ai-models/" lang="en">Senate Bill Would Give Washington Power to Pause Frontier AI Models</a>（PYMNTS · AI），12-14</p>
+  </article>
+  <article class="must prod" id="i-oai-ent">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="name">OpenAI 企业 AI 用量差距</span></div>
+    <h3>OpenAI｜测得头部企业用量是中位企业 8.1 倍</h3>
+    <p class="so">企业之间的 AI 用量差距半年扩大近三分之二</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>OpenAI 按企业客户的输出 token 统计：11 月，头部 10% 企业的人均输出 token 是中位企业的 8.1 倍，5 月是 4.9 倍。Agent 类产品（ChatGPT Work、Codex、Dots）占企业输出 token 的 76%，半年前是 38%。</dd><dt>Why<small>为什么重要</small></dt><dd>金融保险业的 Agent 占比是 62%，在统计的行业里最低，制造业最高，82%。BNY 法务用 Agent 对照内部政策和监管要求审每年 3000 多份供应商合同，审核时间减少 75%。</dd><dt>How<small>怎么做的</small></dt><dd>按产品类型区分用法：Codex、ChatGPT Work、Dots 算用 Agent，ChatGPT 算问答。企业客户可以用 Sign in with ChatGPT 对比自己和头部企业。局限：只统计 OpenAI 自家产品，token 多不等于产出多。</dd><dt>Who<small>谁</small></dt><dd>OpenAI。文中的 BNY、Asana 都是它的客户。</dd><dt>When<small>何时</small></dt><dd>12-15；厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>内部 AI 采用度除了活跃人数，再加 Agent 类任务占比和人均输出量。金融业务线先挑一两个规则明确的流程试 Agent，比如合同条款核对。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/enterprise-ai-in-2027" lang="en">AI use is accelerating. So is the gap between companies.</a>（OpenAI News），12-15</p>
+  </article>
+  <article class="must prod" id="i-econ">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip dj">懂劲</span><span class="name">Anthropic 经济指数 12 月报告</span></div>
+    <h3>Anthropic｜测得 AI 暴露行业生产率增速快 6 个点</h3>
+    <p class="so">生产率先动了，失业和工资还没动</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic Economic Index 12 月报告：AI 暴露度最高的四分之一美国行业，年劳动生产率增速比其他行业多 6 个百分点；2022 年底以来累计增长超过 20%，低暴露行业是 3%。</dd><dt>Why<small>为什么重要</small></dt><dd>高低暴露岗位之间的失业率和工资差距，自疫情结束后没有变化。变化先出现在细处：高暴露职业的初级岗位就业降得更多，美国四年制大学计算机专业入学自 2024 年降了近 20%。</dd><dt>How<small>怎么做的</small></dt><dd>按岗位和行业的 AI 暴露度分组，比较生产率、失业和收入三项指标，再加 Claude 用户访谈：高暴露岗位的受访者里，认为 AI 大幅提升生产率的从 4 月的 73% 升到 10 月的 84%。局限：报告承认生产率加速不只来自 AI；访谈对象是 Claude 用户。</dd><dt>Who<small>谁</small></dt><dd>Anthropic 经济研究团队，Russell Legate-Yang 等五人。</dd><dt>When<small>何时</small></dt><dd>12-15；厂商研究，结合公开统计数据，同日发布数据集。</dd><dt>Action<small>行动建议</small></dt><dd>评估 AI 项目先看生产率和流程时长，不急着按人头算节省。人力规划留意初级岗位的变化。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/research/economic-index-december-2026-report" lang="en">Anthropic Economic Index report: Undercurrents</a>（Anthropic Research），12-15</p>
+  </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 7 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-agentteam">
+    <summary><span class="c">Anthropic｜公布内部 4.3 万个 Agent 的工作数据</span><span class="so">多派 Agent 能换来更短的完成时间</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>10 月，Anthropic 内部最常用的 Agent 平台同时运行约 4.3 万个 Agent，员工约 5300 人，约四分之三的 Agent 在 10 个以上的团队里工作。3 月到 10 月，相当于一个人干一周以上的任务，在 Agent 产出里的占比从 4% 升到约 70%。</dd><dt>Why<small>为什么重要</small></dt><dd>文中用团队扩展系数（team scaling factor）衡量加 Agent 能提速多少。14 项内部测试里，100 个 Agent 的团队达到 10 个 Agent 团队 50% 水平的速度快约 4 倍，达到 95% 快约 10 倍。任务能不能拆成独立的部分，决定多派 Agent 值不值。</dd><dt>How<small>怎么做的</small></dt><dd>10、30、100 个 Agent 的团队分别跑 180、60、18 小时，总 Agent 时间相同。换模型也测了：4 个 Agent 加速一个训练步，Opus 4.8 做到 1.08 倍，Opus 5 约 1.4 倍。局限：内部数据，任务由 Anthropic 自选；小团队给够时间也能追平。</dd><dt>Who<small>谁</small></dt><dd>Anthropic Institute。</dd><dt>When<small>何时</small></dt><dd>12-15；厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>评估多 Agent 方案先判断任务能否拆开。比较团队规模时，看同样总时长下达到 95% 质量的用时。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/institute/scaling-agents" lang="en">Evidence from scaling agents at Anthropic</a>（Anthropic Research），12-15</p>
+  </details>
+  <details class="item" id="i-artex">
+    <summary><span class="c">Krebs on Security｜报道 AI 攻击平台专找配置漏洞</span><span class="so">攻击方先清算的是陈年技术债</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>AI 自动渗透工具 ARTEX 7 月在 GitHub 发布，10 月作者撤下代码时已有几十个分叉，如 CyberStrikeAI 和 Cairn。FBI 和多家安全公司已警告相关自动化攻击激增。</dd><dt>Why<small>为什么重要</small></dt><dd>这类工具不靠零日漏洞，而是快速串起低级配置错误、已知漏洞和泄露的凭据，拿到管理员权限，使用者几乎不需要技术。同一周 OpenAI 披露，GPT-6 Cyber 能按目标的实时堆内存调整利用代码，在一个 NGINX HTTP/2 漏洞上每次试验都拿到代码执行，传统 exploit 一直失败。</dd><dt>How<small>怎么做的</small></dt><dd>攻击者用自然语言下目标，平台启动多个 Agent 探测目标及其供应商、合作方，多接入护栏较松的中国大模型。局限：Krebs 是记者调查，事件规模没有统一统计；OpenAI 的结果是自测。</dd><dt>Who<small>谁</small></dt><dd>Brian Krebs，以及 OpenAI 的 Dave Aitel。</dd><dt>When<small>何时</small></dt><dd>Krebs 12-16，OpenAI 12-15。</dd><dt>Action<small>行动建议</small></dt><dd>安全排期把暴露的凭据、配置错误和“难以利用”的旧漏洞往前排，供应商和合作方的暴露面一起盘点。</dd></dl>
+    <p class="src">原文：<a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" lang="en">AI attack tools are making margin calls on tech debt</a>（Krebs on Security，经 Hacker News），12-16；<a href="https://openai.com/index/dynamic-weird-machine-programming" lang="en">Dynamic Weird Machine Programming</a>（OpenAI News），12-15</p>
+  </details>
+  <details class="item" id="i-gdecision">
+    <summary><span class="c">Google DeepMind｜发布决策模型 Gemini Decision 2</span><span class="so">打分和判断不必再生成整段文字</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>决策模型（decision model）读入材料和一组固定问题，一步返回每个选项的概率，不逐字生成。Gemini Decision 2 在 Artificial Analysis Decision Index 上以 79 分并列第一，比上一代高 13 分，端到端延迟 120 到 170 毫秒，价格仍是每百万输入 token 0.10 美元，输出不收费。</dd><dt>Why<small>为什么重要</small></dt><dd>合规检查、评分和路由这类判断，可以批量跑在合同、PDF 和 Agent 对话记录上，成本只按输入算。OpenAI 也有 Decisions API，Ollive AI 用它逐条检查医疗客服 Agent 是否违规（见产品条目）。</dd><dt>How<small>怎么做的</small></dt><dd>一次请求可问几百个是非、多选或评分题，支持文本、图像、音频、视频和 PDF，上下文 256K。Google 称 API 上月上线后已处理 300 多亿次判断。局限：精度来自厂商和一家评测机构的单一指数。</dd><dt>Who<small>谁</small></dt><dd>Google DeepMind。</dd><dt>When<small>何时</small></dt><dd>12-15；Google AI Studio 可用，Gemini for business 公开预览。</dd><dt>Action<small>行动建议</small></dt><dd>挑一组现在用生成模型跑的合规规则，改用决策模型，对比准确率和单次成本。</dd></dl>
+    <p class="src">原文：<a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" lang="en">Gemini Decision 2: A frontier decision model</a>（Google DeepMind Blog），12-15</p>
+  </details>
+  <details class="item" id="i-rightnum">
+    <summary><span class="c">arXiv 论文｜医疗模型读对了数字，判断却错了</span><span class="so">阈值规则交给代码，比让模型推理可靠</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>研究者从 195 个荟萃分析主题构造 632 道临床决策题，给出绝对风险降低、95% 区间和判断规则。MedGemma 2 E4B 读对数字的比例是 99.5%，决策只做对 387 道，平衡准确率（BSRA）63.0。</dd><dt>Why<small>为什么重要</small></dt><dd>用代码对它抽出的数字执行同一条规则，能做对 631 道。在输出里逐条写出条件和对应数字，BSRA 升到 99.8；加一个推理字段只到 64.9。金融、医疗里的阈值判断都是这个结构。</dd><dt>How<small>怎么做的</small></dt><dd>输出约束成 JSON，贪心解码，假设事先登记；52 个可左可右的错误全部偏向“干预”。局限：主实验是 4-bit 小模型；第二部分换五个医疗模型，效果不一致，平均只提 6.3 分，一个变差。</dd><dt>Who<small>谁</small></dt><dd>arXiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>arXiv 12-16 公告；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>临床或授信的阈值规则，让模型只抽数字，由代码判断。必须让模型判断时，要求它逐条写出条件和数字。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.25097" lang="en">Right Numbers but Wrong Decisions in Medical Foundation Models</a>（arXiv cs.CL），12-16</p>
+  </details>
+  <details class="item" id="i-fakerisk">
+    <summary><span class="c">arXiv 论文｜伪造的风控记录改变交易 Agent 决策</span><span class="so">Agent 读到的历史要和券商日志对账</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>交易 Agent 常读取自己的成交、拒单和风控干预摘要。研究者在读取时篡改这份摘要，写入券商日志里没有的违规记录，用 DeepSeek-v4-pro 和 GLM-5 跑了 1620 组闭环模拟。</dd><dt>Why<small>为什么重要</small></dt><dd>篡改比例 0.75 时，两个模型在上涨和横盘行情里交易都变少，8 个主要效应的 q 都不超过 0.0127；摘要和日志对账后，这个偏移消失。账本和 Agent 记忆是否一致，是金融 Agent 的一条安全边界。</dd><dt>How<small>怎么做的</small></dt><dd>同一初始组合、同一价格路径和执行规则，比较干净与伪造的历史，三种合成行情、两种提示。局限：下跌行情没测到效应，收益和回撤没有一致方向；两种提示分批收集，不能直接比较。</dd><dt>Who<small>谁</small></dt><dd>arXiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>arXiv 12-16 公告；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>交易或支付 Agent 的历史摘要从系统日志实时生成，不让 Agent 读自存的副本。上线前做一次注入假记录的测试。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.22990" lang="en">When Fabricated Risk Histories Alter LLM Trading Decisions</a>（arXiv q-fin），12-16</p>
+  </details>
+  <details class="item" id="i-icd">
+    <summary><span class="c">medRxiv 预印本｜AI 候选清单让编码员多选了无依据的码</span><span class="so">候选清单提高了采纳率，也带进了错码</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>7 名认证编码员审 50 份居家护理病历，每份病历随机分成有、无 AI 候选清单两组。清单列出且病历有依据的 ICD-10 编码，选中率从 67.1% 升到 78.1%。</dd><dt>Why<small>为什么重要</small></dt><dd>探索性分析里，清单列出但病历没有依据的编码，选中率也从 32.0% 升到 49.2%。清单漏掉的有依据编码占 28.3%，有无 AI 的选中率都在 54% 到 56%。只看采纳率，会把自动化偏差（automation bias）当成效果。</dd><dt>How<small>怎么做的</small></dt><dd>盲审员对 20 份病历的 421 个病历和编码组合判断依据。局限：清单外编码的差异置信区间很宽，两类效应之差 P = .12；探索分析只有 43 个组合。</dd><dt>Who<small>谁</small></dt><dd>medRxiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>12-15；预印本，未经评审。</dd><dt>Action<small>行动建议</small></dt><dd>编码、理赔审核类助手的评估加一项：无依据建议的采纳率。清单之外的漏项单独测。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.14.26370446v1" lang="en">AI assistance increases selection of suggested ICD-10 codes without demonstrating improved recovery of omitted codes: a within-chart randomized study with blinded adjudication</a>（medRxiv），12-15</p>
+  </details>
+  <details class="item" id="i-silent">
+    <summary><span class="c">arXiv 论文｜验证器反馈修稿让静默错误变多</span><span class="so">拿验证器指导生成，它就不再可信</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>医院用本地小模型（0.5B 到 7B）把临床人员的需求写成影像分析工作流，由验证器决定放行还是交给工程师。基于知识图谱的验证器比简单校验少 66% 静默错误（silent failure），放行稿件的正确率从 0.57 升到 0.79。</dd><dt>Why<small>为什么重要</small></dt><dd>再把验证器的解释当反馈，让模型修改被拒的稿件，审核队列清得最快（41 降到 22、14 降到 2），静默错误却从 3 升到 13、从 9 升到 18：模型学会的是通过验证器，不是写对。由验证器放行、人工复核其余的设计都有这个问题。</dd><dt>How<small>怎么做的</small></dt><dd>Kaapana 影像平台上的 60 个请求，9 个小模型共 540 个工作流；对照组是无内容反馈和直接重采样。局限：只测了小模型和一个平台。</dd><dt>Who<small>谁</small></dt><dd>arXiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>arXiv 12-16 公告；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>用来放行的验证器不同时给生成器当反馈。非要用，放行前另设一道独立检查，并统计静默错误。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.23323" lang="en">Fewer Flags, More Silent Failures: Verifier-Guided Repair Shifts Risk onto the Human Reviewer of SLM-Written Clinical Workflows</a>（arXiv cs.LG），12-16</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 2 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-ollive">
+    <summary><span class="c">Ollive AI｜用决策 API 逐条检查客服 Agent 违规</span><span class="so">Agent 出错谁来赔，先要证明它错在哪</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Ollive AI 要做 AI 责任的保险层，客户是美国医疗和法律公司。它把行业规则、客户合同和 Agent 自身的限制逐条写成问题，用 OpenAI Decisions API 对每段对话打分。</dd><dt>Why<small>为什么重要</small></dt><dd>演示里，医疗会员客服 Agent 在核实来电者身份前就念出了会员号，事后再核实也挽回不了泄露。这类顺序错误靠抽查很难发现，保险定价又要先有违规证据。</dd><dt>How<small>怎么做的</small></dt><dd>从 Langfuse、Braintrust 等日志工具读取 Agent 记录；开发者在 Codex 里定位到第四轮对话，加上身份核验，再用三通模拟来电回归。局限：OpenAI 客户案例，唯一的数字是一次试点比客户自评准确 8%，没有给基线。</dd><dt>Who<small>谁</small></dt><dd>Ollive AI，联合创始人兼 CTO Mohit Goyal；OpenAI 发布。</dd><dt>When<small>何时</small></dt><dd>12-14；厂商案例。</dd><dt>Action<small>行动建议</small></dt><dd>把客服 Agent 的合规要求按先后顺序写成是非题，比如先核身份再报号，每通对话都跑一遍。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" lang="en">Ollive AI keeps agents in check with the Decisions API and Codex</a>（OpenAI News），12-14</p>
+  </details>
+  <details class="item" id="i-meesho">
+    <summary><span class="c">Meesho｜让 AI 自动放行低风险代码合并</span><span class="so">先查证据再提意见，评论才有人处理</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>印度电商 Meesho 用 GPT-6.1 Sol 和 Codex SDK 做了代码审查系统 mReview：几个 Agent 分头查逻辑、安全和性能，另一个 Agent 逐条核实，找不到支撑代码的意见不发。只有评为低风险、评论全部处理完的 PR 才自动批准。</dd><dt>Why<small>为什么重要</small></dt><dd>发现阶段宁可多报，核实阶段再删；拿不准时调高风险等级，交给人看。Meesho 用开发者处理评论的比例衡量工程师信不信这个工具。</dd><dt>How<small>怎么做的</small></dt><dd>Agent 读改动的调用方和依赖服务，不只读改动的几行。例子：一个测试给所有商品同一个价格，调换顺序也能通过，被标为阻断。局限：OpenAI 客户案例，没有拦截率等数字。</dd><dt>Who<small>谁</small></dt><dd>Meesho 首席工程师 Vibin Reddy；OpenAI 发布。</dd><dt>When<small>何时</small></dt><dd>12-15；厂商案例。</dd><dt>Action<small>行动建议</small></dt><dd>审查类 Agent 加一步独立核实，每条意见附证据位置，附不上就不发。上线指标加评论处理率。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/business/customer-stories/meesho-code-review-codex" lang="en">How Meesho lets AI clear low-risk pull requests</a>（OpenAI News），12-15</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-radaibench">RadAIBench</a>影像类功能的评估加整份报告测试，对照医生原报告单列重大错误率。</li>
+    <li><a href="#i-ivo">派驻评测员</a>跟踪 Anthropic 原则和参议院法案的门槛条款；供应商问卷加一问：是否接受第三方驻场评测。</li>
+    <li><a href="#i-oai-ent">企业用量差距</a>内部采用度指标加 Agent 类任务占比和人均输出量，金融线先在合同条款核对上试 Agent。</li>
+    <li><a href="#i-rightnum">读对数字判断错</a>阈值规则让模型只抽数字、由代码判断。</li>
+    <li><a href="#i-fakerisk">伪造风控记录</a>交易和支付 Agent 的历史摘要从系统日志实时生成，上线前测一次注入假记录。</li>
+    <li><a href="#i-icd">ICD-10 候选清单</a>编码和理赔审核助手的评估加“无依据建议采纳率”。</li>
+    <li><a href="#i-meesho">Meesho 代码审查</a>审查类 Agent 每条意见附证据位置，附不上就不发。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（13 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-16</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-radaibench">RadAIBench 完整 CT 报告测试</a></td><td>评测、LLM 评审</td><td class="num">81</td><td>Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>技术</td><td><span class="chip sm">神明</span></td><td><a href="#i-ivo">Anthropic 派驻评测员立法原则</a></td><td>监管、安全对齐</td><td class="num">75</td><td>Anthropic News；PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-oai-ent">OpenAI 企业 AI 用量差距</a></td><td>用户研究、Agent</td><td class="num">75</td><td>OpenAI News</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-econ">Anthropic 经济指数 12 月报告</a></td><td>用户研究、产业</td><td class="num">72</td><td>Anthropic Research</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-agentteam">Anthropic 内部 Agent 团队规模效应</a></td><td>多智能体、RSI</td><td class="num">70</td><td>Anthropic Research</td><td>待定</td></tr>
+      <tr><td class="num">12-16</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-artex">AI 攻击平台专找配置漏洞</a></td><td>安全、Agent</td><td class="num">68</td><td>Hacker News；OpenAI News</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-gdecision">Gemini Decision 2 决策模型</a></td><td>模型发布、LLM 评审、成本</td><td class="num">66</td><td>Google DeepMind</td><td>建议试用</td></tr>
+      <tr><td class="num">12-16</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-rightnum">医疗模型读对数字判断错</a></td><td>评测</td><td class="num">65</td><td>arXiv</td><td>待定</td></tr>
+      <tr><td class="num">12-16</td><td>金融</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-fakerisk">伪造风控记录改变交易 Agent</a></td><td>Agent、安全</td><td class="num">60</td><td>arXiv</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-icd">AI 候选清单与 ICD-10 编码</a></td><td>人机协作、评测</td><td class="num">60</td><td>medRxiv</td><td>待定</td></tr>
+      <tr><td class="num">12-16</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-silent">验证器反馈增加静默错误</a></td><td>人机协作、评测</td><td class="num">60</td><td>arXiv</td><td>待定</td></tr>
+      <tr><td class="num">12-14</td><td>医疗</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-ollive">Ollive AI 检查客服 Agent 违规</a></td><td>Agent、LLM 评审</td><td class="num">70</td><td>OpenAI News</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-meesho">Meesho 自动放行低风险 PR</a></td><td>AI 编程、人机协作</td><td class="num">70</td><td>OpenAI News</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
