@@ -1,0 +1,236 @@
+<title>Nook 雷达 2026-12-19</title>
+<!--
+Nook AI 雷达模板（HTML）。每期复制本文件为 radar/YYYY/YYYY-MM-DD.html，替换占位内容，样式不要改。
+范例：radar/2026/2026-10-24.html。交付：只产出文件，复制到 /mnt/project-files/nook/radar/ 附在回复里；不自动发布 artifact，Yue 要求时才发布。
+
+读者：Yue，传统工程背景，做金融、医疗方向的 AI 产品。目标是降低阅读和理解成本：读者只看结论和事实，不看编辑过程。
+
+写法：
+1. 每个条目是一个标题加一行副标题，写法见下面第 2 条，正文固定为六栏：What 是什么、Why 为什么重要、How 怎么做的、Who 谁、When 何时、Action 行动建议。六栏各一到三句，不解释常识，不写铺垫。局限写在 How 末尾，厂商自报、预印本这类状态写在 When。
+2. 标题写“主体｜做了什么”，首页速览和期刊页用同一个标题。主体是动手的一方：机构、公司、产品、研究团队或作者。主体不超过 10 个字，竖线后不超过 18 个字，总长不超过 26 个字，动词要具体，比如发布、开源、证明、禁止、收购、测得、试点，不用“说明”“意味着”，不加评价。例：Anthropic｜Claude 批量写出形式化证明。标题下面的副标题 .so 写意义：一句判断，说清它改变了什么，不超过 30 个字，例：写证明这一步可以交给模型了。事件细节和数字写进 What，不在标题里重复。数字和名称照原文写，厂商自报的说法不写成事实。
+3. 周三的页面只有五块：标题和一句话结论、本期必看（技术、产品各两条，展开）、技术和产品的其余条目（按重要程度排序，折叠成标题和副标题两行，点开看六栏）、本期行动、附录 A 条目总表。周六在产品和本期行动之间多一块“本周论文”，写法见第 11 条；周三删掉这一节。不写编辑流程、打分说明、阶段图、“我的看法”和长图注。
+4. 编辑流程是内部工作，结果写进同名的 YYYY-MM-DD.notes.html（不发布）：先归线（讲模型、方法、工具、标准的归技术，讲产品设计和业务价值的归产品），再逐篇读原文打分。技术线：影响 35%、创新 25%、实践 25%、热度 15%，乘证据系数（厂商自报或只读到导语 0.8，预印本或没重读原文 0.9，其余 1.0）；产品线：洞见 35%、价值 25%、证据 25%、可迁移 15%。总分 = 加权和 × 20，取整。两条线各取前二进必看，其余按总分排序。h1 和一句话结论从四条必看收敛出来；没有共同点就如实写，不为凑主线改分。原文核对、草稿盘点、信息源表现也记在 notes 里。
+5. 每条标阶段：.chip.zs 招熟（能马上用）、.chip.dj 懂劲（要想明白的原理）、.chip.sm 神明（长期方向）。行业不是通用时加 <span class="ind">金融</span> 或医疗。
+6. 每条末尾写“原文：原文标题（来源名），MM-DD”，原文标题照原文页面或 RSS 里的标题照录，不翻译、不改写，链接到原文；几个来源用分号隔开。每个事实都有出处：机构、数字、日期、链接。转引的内容找到原作者；二手转述的数字对照原始来源。付费内容只依据免费部分。
+7. 宁缺毋滥：全期 10 到 15 条，本期行动 5 到 9 项。本周论文另计，不占这 10 到 15 条。
+8. 中文按 tuiqiao 技能写，交付前按它的验收清单通读全期，并用扫描脚本 zh_style_scan.py 扫一遍。一句话结论只写判断和最硬的事实，不写过程交代。
+9. 附录 A 条目总表是站点的数据源：“行业”只填通用、金融、医疗；“轨道”只填技术、产品；“总分”填 notes 里的总分；“标签”一到三个，从 radar/README.md 的词表里选。“条目”单元格写成 <a href="#i-slug">，正文里这一条的 article 或 details 用同名 id。
+10. 字数按显示宽度数：汉字和全角标点算 1，英文字母、数字和半角符号算 0.6，空格算 0.25。h1 期标题 16 到 28 个字，写一句判断，最多一个逗号，不用竖线和问句；一句话结论 70 到 128 个字，两到三句，每句一个硬事实，不重复期标题。这两处都显示在首页，超了上限先删修饰语，不靠缩字号塞下。
+11. 本周论文（只在周六）：收上周日到本周六的 3 到 5 篇论文，宁少勿凑，不够 3 篇如实写。范围不限金融、医疗，挑 Agent、后训练、评测、安全对齐、RSI 这类改变工程做法的工作。来源是 HF Daily Papers、arXiv、medRxiv、npj 期刊，以及博客和新闻里引用的论文，引用的要回到论文本身。已经作为正文条目的论文不重复收。每篇用技术线的打分规则，分数和落选理由记进 notes，按总分排序。每篇是一个折叠条目：标题写“作者或机构｜结论”，规则同第 2 条，副标题 .so 写它对我们的用处；正文四栏：What 问题、How 方法、Result 结果（带最硬的数字，局限写在末尾）、Action 用处（能怎么用，或读到哪一节就够了），各一到两句。来源行写“原文：论文标题（arXiv 预印本 / 期刊名），MM-DD”，日期是论文页面上的提交或发表日期。本周论文不进附录 A。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-19 周六 · 12-16 至 12-19 · 10 条 · 论文 4 篇</div>
+  <h1>下一代 Opus 将拒做预训练研究，选型要靠自建评测</h1>
+  <p class="thesis">Anthropic 宣布下一代 Opus 起拦截大模型预训练研究，金融模型和反欺诈不在其列。Optiver 测得 Opus 5.5 用中档推理就追平旧模型的最高档，输出 token 少 53%。华纳兄弟探索的 7 个 Agent 处理了 563 张异常发票，员工批准了其中 95% 的建议。</p>
+</header>
+
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-safeg">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip zs">招熟</span><span class="name">Anthropic 限制 Claude 做大模型研究</span></div>
+    <h3>Anthropic｜下一代 Opus 起拦截预训练研究</h3>
+    <p class="so">用 Claude 做大模型研发的空间收窄了</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 联合创始人、负责扩展政策的 Sam McCandlish 宣布：从下一代 Opus 起，拦截大模型预训练数据、分词器、模型架构、优化器和扩展方面的工作，不分模型大小。被拦截时用户看得到，可以换更早的模型继续。Fable 5.2 发布后，Anthropic 还调整了公开模型的训练，放慢它们在大模型研发上的进步。</dd><dt>Why<small>为什么重要</small></dt><dd>金融模型、推荐系统、反欺诈这类非大模型的机器学习工作不在范围内，多数强化学习和 kernel 工作暂不拦截，以后的模型会加更多限制。Anthropic 承认会误伤，尤其是和大模型训练沾边的工作；内部研究模型不受这些限制。</dd><dt>How<small>怎么做的</small></dt><dd>理由是算法改进（compute multiplier）会叠加，一旦扩散就收不回，而模型找这类改进的时间已从人类的一年多缩到几小时。拦截按请求触发；训练上的限制写进模型本身，不看请求。局限：Anthropic 承认 6 月曾有一项防护在不告知用户时削弱回答，已改为明示并切回旧模型。</dd><dt>Who<small>谁</small></dt><dd>Anthropic，Sam McCandlish。</dd><dt>When<small>何时</small></dt><dd>12-18；下一代 Opus 起生效。</dd><dt>Action<small>行动建议</small></dt><dd>盘点团队里用 Claude 做的大模型训练相关工作，备好换旧模型或其他模型的方案；风控、反欺诈建模不受影响。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" lang="en">Expanding our safeguards on AI research</a>（Anthropic News，经 Hacker News），12-18</p>
+  </article>
+  <article class="must" id="i-rattle">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip sm">神明</span><span class="name">Anthropic 发布可验证语言 Rattle</span></div>
+    <h3>Anthropic｜开源可形式化验证的系统语言 Rattle</h3>
+    <p class="so">证明只保证符合规格，规格对不对还得人审</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 以研究预览发布 Rattle：类 Rust 的依赖类型语言，函数用 requires、ensures 写契约，证明一直做到 x86 可执行文件，自带证明助手 AnTT 和经过验证的 O3 后端。仓库里经过验证的 zlib 解压整文件，约比最快的未验证库 libdeflate 快 1.5 倍。</dd><dt>Why<small>为什么重要</small></dt><dd>Anthropic 的判断是：大部分代码由模型来写时，要靠形式化验证保证正确，更强的模型也能帮忙写证明。发布第二天，一位独立开发者就找出解析器的三处问题：证明成立，但语法规格和作者本意不一致，比如 char 字面量前加一个提示属性，整个 match 就被拒绝。</dd><dt>How<small>怎么做的</small></dt><dd>契约在编译器中间表示 MIR 上变成证明义务，每个后端都要证明自己保持语义。局限：README 写明没有安全审计、不维护、不收贡献，可信基和已知漏洞列在威胁模型文档里。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；三处问题由 modulovalue 博客的作者发现。</dd><dt>When<small>何时</small></dt><dd>12-17 研究预览，12-18 问题报告。</dd><dt>Action<small>行动建议</small></dt><dd>关键模块交给模型写代码时，先把需求写成可检查的契约；评审重点放在规格是否写对，不只看证明有没有通过。</dd></dl>
+    <p class="src">原文：<a href="https://github.com/anthropics/rattle" lang="en">anthropics/rattle</a>（GitHub，经 Hacker News、Trendshift），12-17；<a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" lang="en">Three bugs in Anthropic's verified Rattle parser</a>（modulovalue，经 Hacker News），12-18</p>
+  </article>
+  <article class="must prod" id="i-evalbp">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">六家团队的模型评测做法</span></div>
+    <h3>Anthropic｜整理六家团队用真实工作评测模型的做法</h3>
+    <p class="so">公开榜单分不出高下，评测要用自家的活来出题</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 访谈了交易公司 Optiver、对冲基金 Walleye Capital、咨询公司 Deloitte，以及 Rogo、Factory、Box 三家软件公司，归纳出四条做法：用真实工作出题；新模型一到，每档推理强度都重测；准确率之外同时记速度、成本和稳定性；持续检查评测本身。</dd><dt>Why<small>为什么重要</small></dt><dd>Optiver 用实习交易员考试的 88 道题测：Opus 5.5 中档推理得 75.7%，Opus 5 最高档 75.0%，前者输出 token 少 53%。Deloitte 的代码审查测试里，Opus 5.5 最低档抓到 72% 的已知 bug，Opus 5 高档是 56%。换代后能降档省钱，只看公开榜单发现不了。</dd><dt>How<small>怎么做的</small></dt><dd>Rogo 的 BigFinance Bench 有 928 道开放研究题，52 名金融从业者写了 15656 条评分细则，12 名资深审核独立复核，按分析步骤打分，不只看最终数字。Walleye 让 Agent 在真实代码库和真实行情数据里干活。局限：Anthropic 发布，比较的都是 Claude 自家模型。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；受访者包括 Rogo 的 Alex Wang、Walleye 的 Frank Corrao。</dd><dt>When<small>何时</small></dt><dd>12-17；厂商整理的客户经验。</dd><dt>Action<small>行动建议</small></dt><dd>用真实分析任务和专家写的评分细则建内部评测；每次模型换代，逐档重测推理强度，找出满足质量线的最低一档。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models" lang="en">How to evaluate new models: four best practices from six teams</a>（claude.com/resources），12-17</p>
+  </article>
+  <article class="must prod" id="i-wbd">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">华纳兄弟探索的发票异常 Agent</span></div>
+    <h3>华纳兄弟探索｜用 7 个 Agent 处理异常发票</h3>
+    <p class="so">Agent 先查原因再出修改方案，人批准了才改账</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>华纳兄弟探索每年处理约 8.8 万张发票，其中 20%（17600 张）要进人工异常队列，约 4400 张是供应商主数据问题。7 个 Agent 分别负责监控、分类、调查、出建议、执行、核验和存经验；7 月 31 日上线以来处理了 563 张，员工批准了 95% 的建议。</dd><dt>Why<small>为什么重要</small></dt><dd>发票要过 Relish、SAP Ariba、SAP S/4HANA 三个系统，错误常常在一个系统里发现、在另一个系统里产生，难的是查原因，不是改数据。每处修改都要应付账款员工批准后才执行。另有一套 6 个 Agent 的系统，处理月结时过账失败的交易。</dd><dt>How<small>怎么做的</small></dt><dd>一个 Agent 一个职责，最后一个把解决过的案例存下来供以后参考。局限：数据出自 AWS 的案例研究，经 PYMNTS 转述；563 张只占年量的一小部分。</dd><dt>Who<small>谁</small></dt><dd>华纳兄弟探索，现属 Skydance；AWS 发布案例。</dd><dt>When<small>何时</small></dt><dd>AWS 案例 12-17，PYMNTS 12-18 报道；厂商案例。</dd><dt>Action<small>行动建议</small></dt><dd>财务共享中心挑一个跨系统的异常队列试点，按调查、建议、执行、核验拆分 Agent，执行前保留人工审批，并统计批准率。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/warner-bros-discovery-hands-invoice-errors-to-seven-ai-agents/" lang="en">Warner Bros. Discovery Hands Invoice Errors to Seven AI Agents</a>（PYMNTS · AI），12-18</p>
+  </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 4 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-bench">
+    <summary><span class="c">hamel.dev｜梳理公开 AI 基准的系统性缺陷</span><span class="so">榜单上差几个点，可能只是评分器出了错</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>hamel.dev 一文汇总近几个月对公开基准的审计：Epoch AI 复查的 19 个热门基准里，12 个被判有缺陷，包括 ARC-AGI-3、OSWorld 2.1、BFCL v4 和 HealthBench Professional。</dd><dt>Why<small>为什么重要</small></dt><dd>文中引用 Anthropic 的 Eugene Yan：在 Terminal-Bench 4 上补充没写明的需求，同一个模型从 63% 升到 89%；同一个 Agent 和评审把 LiveMCPBench 跑 23 次，分数在 58% 到 77% 之间摆动。只看综合榜单选型，几个点的差距可能就是噪声。</dd><dt>How<small>怎么做的</small></dt><dd>常见问题出在评分器、环境、测试框架和答案本身，比如按格式而不按内容判分，多模态基准去掉图片后分数几乎不变。局限：二手汇总，各项审计的原文没有逐一核对。</dd><dt>Who<small>谁</small></dt><dd>hamel.dev 作者；引用 Epoch AI、Eugene Yan 等人的审计。</dd><dt>When<small>何时</small></dt><dd>12-18；博客汇总。</dd><dt>Action<small>行动建议</small></dt><dd>引用公开基准选型前，先查 Epoch AI 的审计结论；同一配置多跑几次，看方差再比高低。</dd></dl>
+    <p class="src">原文：<a href="https://hamel.dev/blog/posts/benchmarks/" lang="en">Lies, Damned Lies, and AI Benchmarks</a>（hamel.dev，经 Hacker News），12-18</p>
+  </details>
+  <details class="item" id="i-allstate">
+    <summary><span class="c">Allstate｜CEO 致信称连续数周遭 AI 工具攻击</span><span class="so">攻防两边都换上了专用模型</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>美国保险公司 Allstate 的 CEO Tom Wilson 致信客户：过去几周，公司几乎持续遭受用来入侵或瘫痪系统的 AI 工具攻击，防御时只能轮流停掉部分系统，客服受到影响。</dd><dt>Why<small>为什么重要</small></dt><dd>Allstate 退还了滞纳金，恢复了这期间过期的保单，并承诺赔偿受影响客户的损失，一家大型金融机构把业务中断公开归因于 AI 攻击。第二天 Google DeepMind 发布网络防御模型 Gemini Titanium，Chrome 团队用它找到 140 个此前未知的漏洞。</dd><dt>How<small>怎么做的</small></dt><dd>Allstate 启用了理赔和客服的备用流程，信里没有说明攻击工具，也没有确认数据是否被访问。Titanium 只经 Fairwind Beacon 层级向审核过的合作方开放；Wiz 在授权渗透测试里用它 15 分钟找到一条未授权访问云环境的路径，此前 370 多个 Agent 小时没有找到严重问题。局限：Titanium 的数字是厂商和合作方自报。</dd><dt>Who<small>谁</small></dt><dd>Allstate CEO Tom Wilson；Google DeepMind 的 Raluca Ada Popa。</dd><dt>When<small>何时</small></dt><dd>Allstate 12-15，Titanium 12-16。</dd><dt>Action<small>行动建议</small></dt><dd>业务连续性预案加一种场景：持续的自动化攻击下，哪些系统可以轮停、客户损失怎么补；评估把 AI 渗透测试纳入年度红队。</dd></dl>
+    <p class="src">原文：<a href="https://www.allstate.com/serviceupdate" lang="en">Protecting Allstate's Customers</a>（Allstate，经 Hacker News），12-15；<a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" lang="en">Advancing frontier cyber defense with Gemini Titanium</a>（Google DeepMind Blog），12-16</p>
+  </details>
+  <details class="item" id="i-mistral">
+    <summary><span class="c">Mistral｜发布开放权重的 Mistral 5 两款模型</span><span class="so">95B 的模型能放进单张 GPU 跑</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Mistral 与 NVIDIA 合作，预览发布 Mistral 5 Nano 和 Flash。Nano 总参数 95B、激活 7B，能在单张 Hopper GPU 上运行；Flash 总参数 422B、激活 24B，Artificial Analysis Intelligence Index 得 40.4 分。</dd><dt>Why<small>为什么重要</small></dt><dd>要本地部署的金融、医疗机构多了一个开放权重的选择，HN 上有人用单张 RTX 3090 把 Nano 跑到每秒 107.9 个 token。许可证是改过的 MIT，大公司和模型托管商商用要另谈。</dd><dt>How<small>怎么做的</small></dt><dd>Mistral 称 Nano 在 Agent 网络防御和漏洞修补测试里表现好，拒绝恶意任务的比例在业内最高。局限：预览版，性能数字是厂商自报。</dd><dt>Who<small>谁</small></dt><dd>Mistral AI、NVIDIA。</dd><dt>When<small>何时</small></dt><dd>12-17；预览版，开放权重。</dd><dt>Action<small>行动建议</small></dt><dd>本地部署选型时把 Nano 加进对比，用内部评测测；先确认许可证对自家公司规模是否适用。</dd></dl>
+    <p class="src">原文：<a href="https://mistral.ai/news/mistral-5/" lang="en">Mistral 5. Nano and Flash</a>（Mistral，经 Hacker News），12-17</p>
+  </details>
+  <details class="item" id="i-conj">
+    <summary><span class="c">Anthropic｜公开 Claude 生成的生物学猜想目录</span><span class="so">想法不再稀缺，稀缺的是验证它的实验</span><span class="item-meta"><span class="chip sm">神明</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 让数千个 Claude Agent 在公开的基因组和蛋白结构数据里找异常模式，两个月得到数万条候选发现，人工精选数百条做成公开目录 Claude Conjectures，并设最高 1 亿美元的资助，供科学家做实验验证。</dd><dt>Why<small>为什么重要</small></dt><dd>目录里有按 8 个碱基而不是 3 个读取的遗传密码、人脑里一个被忽视的活跃基因、可能改造成医疗工具的天然基因编辑器。Anthropic 自己的实验室已为其中 4 条拿到初步证据，同日发了预印本。</dd><dt>How<small>怎么做的</small></dt><dd>Agent 只拿到高层指令，自己分工，有的负责协调，有的临时做专项分析；每条猜想写明主张、证据、意义和下一步实验建议。局限：猜想都没有经过实验确认。</dd><dt>Who<small>谁</small></dt><dd>Anthropic 分子生物学团队。</dd><dt>When<small>何时</small></dt><dd>12-17；目录和资助申请已开放。</dd><dt>Action<small>行动建议</small></dt><dd>医药研发方向关注和自家靶点相关的条目；内部用 Agent 批量找线索时，照它把主张、证据、意义、下一步写成固定格式。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/conjectures" lang="en">Claude Conjectures</a>（Anthropic，经 Hacker News），12-17</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 2 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-stripe">
+    <summary><span class="c">Stripe｜测试让购物 Agent 向商家收佣金</span><span class="so">Agent 的商业模式开始走联盟营销的路</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>据 The Information 报道、PYMNTS 转述，Stripe 在测试一项功能：AI 购物 Agent 可以向商家收取成交佣金，费率由 AI 开发者和商家直接谈，上限是成交价的 50%。</dd><dt>Why<small>为什么重要</small></dt><dd>Agent 的算力成本要有收入来覆盖，佣金是一条路：时尚购物 Agent Daydream 每单抽 20%，Instinct 的 CEO 说合作方可付 20% 到 30%。PYMNTS Intelligence 称 80% 的商家预计要为 Agent 成交付佣金，可自营网站和 App 的商家没有一家能稳定地把 AI 带来的访问和购买对上。</dd><dt>How<small>怎么做的</small></dt><dd>功能基于 Stripe 的共享支付令牌，Agent 不接触卡号；Stripe 按每笔完成的付款算佣金，按月单独向商家收，不动消费者的付款。商家要事先选择加入；预览期内，退款和争议不冲回佣金。局限：二手报道，开发者文档没有直接读到。</dd><dt>Who<small>谁</small></dt><dd>Stripe；文中还提到 Daydream、Instinct 和 Meta。</dd><dt>When<small>何时</small></dt><dd>12-18；测试中。</dd><dt>Action<small>行动建议</small></dt><dd>支付和电商团队评估 Agent 渠道时，先把 AI 来源的归因做起来；合同里写清退款、争议时佣金怎么处理。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/stripe-lets-ai-shopping-agents-take-a-cut-of-sales/" lang="en">Stripe Lets AI Shopping Agents Take a Cut of Sales</a>（PYMNTS · AI），12-18</p>
+  </details>
+  <details class="item" id="i-wealth">
+    <summary><span class="c">Abundance｜小型财富管理公司用 AI 处理文书</span><span class="so">小机构先从文书和合规留档用起</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>财富管理公司 Abundance Wealth Counselors 的 COO 兼首席合规官 Ryan Ohlson 先用 ChatGPT 处理文书：把含 K-1 税表的 PDF 拆开并按命名规范存档，把退休计划管理方邮件里的信息填进托管方的表格。</dd><dt>Why<small>为什么重要</small></dt><dd>小机构没有 IT 团队，从重复的文书和合规留档入手最容易见效。客户通讯记录的留档流程跑通后，又改写成不再调用 AI API 的 Python 脚本。</dd><dt>How<small>怎么做的</small></dt><dd>录制市场访谈视频前，用 ChatGPT 技能生成两版访谈提纲和给制作人的材料，成片再走合规审核。局限：OpenAI 客户案例，没有量化数据，“几小时变几分钟”是本人自述。</dd><dt>Who<small>谁</small></dt><dd>Abundance Wealth Counselors；OpenAI 发布。</dd><dt>When<small>何时</small></dt><dd>12-18；厂商案例。</dd><dt>Action<small>行动建议</small></dt><dd>合规留档这类固定流程，用 AI 跑通以后改写成普通脚本，省掉每次调用模型的成本和不确定性。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/business/customer-stories/abundance-wealth-counselors" lang="en">How a small wealth firm puts ChatGPT, Codex, and dots to work</a>（OpenAI News），12-18</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-papers">
+  <h2 id="s-papers">本周论文<span class="count">4 篇，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="p-feal">
+    <summary><span class="c">FEAL 基准｜测得 Agent 半数失败源于误读测量</span><span class="so">给读数据的 Agent 加一道“数据可信吗”的检查</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>实验室里的 Agent 开始操作仪器、决定下一步测什么，它得能识别测量失败，比如染色没成功时，不把空白图像报成零个细胞。</dd><dt>How<small>方法</small></dt><dd>用实验室提供的真实测量记录和仪器设置搭虚拟实验，Agent 在固定预算内选测量、读数，再决定上报、继续查还是停下求助；做过这些实验的科学家定义什么算成功。</dd><dt>Result<small>结果</small></dt><dd>12 个模型、9 个领域的 90 类实验，每个模型 2317 个实例；最好的 GPT-6 Astra 也只在 15 类实验里全部通过。分好类的失败中，50.1% 是误读测量、把伪影当信号或证据不足就下结论；另一项 2800 次运行的审计里，6.4% 有安全违规。局限：虚拟实验，不是真实仪器。</dd><dt>Action<small>用处</small></dt><dd>拿它的失败分类设计自家 Agent 读数据的检查项，上报结论前先判断数据本身是否可信。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.25628" lang="en">FEAL: The First Exam for Agentic Laboratories</a>（arXiv 预印本），12-15</p>
+  </details>
+  <details class="item" id="p-flex">
+    <summary><span class="c">Zirui Wang 等｜用失败尝试改进测试时采样</span><span class="so">不训练，解码时就能用上失败的经验</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>测试时扩展（test-time scaling）有两种基本做法：独立采样多样，但用不上之前的失败；顺序修改能参考失败，却容易被错误思路困住。</dd><dt>How<small>方法</small></dt><dd>提出 FLEx（Failure Logit Extrapolation），不需要训练：把独立采样和参考失败后采样的 token 级 logits 相减并外推，是一种对比解码。</dd><dt>Result<small>结果</small></dt><dd>6 个数学、代码和指令遵循基准，8 个 4B 到 235B 的模型，solve@8 比独立采样平均高 3.3 个百分点，比顺序采样高 11.5 个百分点；保留的失败尝试越多、采样预算越大，提升越多。用于拒绝采样时，收集的轨迹训练出的模型下游准确率更高。局限：要拿得到 logits，多数闭源 API 用不上。</dd><dt>Action<small>用处</small></dt><dd>做后训练数据的团队可以在拒绝采样环节试用；自部署开源模型时可以直接加进解码。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.21487" lang="en">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a>（arXiv 预印本），12-14</p>
+  </details>
+  <details class="item" id="p-vte">
+    <summary><span class="c">medRxiv 预印本｜LLM 生成训练标签胜过直接分类</span><span class="so">大模型标数据、小模型上线，精度高、算力省</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>药品安全监测要从理赔和病历里识别静脉血栓栓塞（VTE）病例，大模型该直接做分类，还是用来生成训练标签？</dd><dt>How<small>方法</small></dt><dd>分别用理赔加临床标准的复合标签、大模型从影像报告生成的标签训练三个监督模型，在 150 个人工判定的候选事件和 344 个匹配的非病例上测试。</dd><dt>Result<small>结果</small></dt><dd>用大模型标签训练的逻辑回归，在 80% 概率阈值下阳性预测值是 78.38%；大模型直接分类的阳性预测值低于 45%，算力开销也大得多。局限：为提高阳性预测值调高阈值后，召回率普遍下降。</dd><dt>Action<small>用处</small></dt><dd>风控、理赔欺诈这类要求高精度的筛查，先试“大模型标注、小模型部署”的组合。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.15.26370566v1" lang="en">Integrating Large Language Models and Machine Learning for Venous Thromboembolism Phenotyping Using Notes and Claims</a>（medRxiv 预印本），12-17</p>
+  </details>
+  <details class="item" id="p-recurva">
+    <summary><span class="c">Yilong Xu 等｜搭建可审计的递归自我改进框架</span><span class="so">自我优化要和留出验收分开，才看得清进步</span><span class="item-meta"><span class="chip sm">神明</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>递归自我改进（RSI）要求系统既提升任务表现，也改进“产生改进的机制”。实践中很难分清是系统变好了还是改进器变好了，优化时用到的反馈还会掩盖泛化差。</dd><dt>How<small>方法</small></dt><dd>Recurva 用嵌套循环：每层是一个独立的自我改进循环，外层优化内层的改进机制，并通过运行内层来评估候选；方法能看到的反馈和封存的留出评估分开，另有资源记账、不可变快照和事件日志。</dd><dt>Result<small>结果</small></dt><dd>两层的 Harness² 在 CyberGym 上把复现率从 28.47% 提到 42.87%，在缺少客观在线反馈的 Harvey LAB 上没有显著提升。A/B 测试发现过滤阈值落在测量噪声以内，内层更新过拟合了可见反馈，在留出任务上不泛化。局限：框架还没开源，作者称将开源。</dd><dt>Action<small>用处</small></dt><dd>做 Agent 自我优化（自动改提示词、改 harness）时，照它把优化用的反馈和最终验收集分开，别把过拟合当成进步。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.29132" lang="en">Recurva: Explicit Recursive Self-Improvement via Nested Loops</a>（arXiv 预印本），12-17</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-safeg">预训练研究拦截</a>盘点用 Claude 做的大模型训练相关工作，备好换模型的方案。</li>
+    <li><a href="#i-evalbp">六家团队评测</a>用真实任务和专家评分细则建内部评测，模型换代时逐档重测推理强度。</li>
+    <li><a href="#i-wbd">发票异常 Agent</a>财务共享中心挑一个跨系统异常队列试点，执行前保留人工审批。</li>
+    <li><a href="#i-rattle">Rattle</a>关键模块让模型写代码前先写契约，评审看规格是否写对。</li>
+    <li><a href="#i-bench">基准缺陷</a>引用公开基准前先查 Epoch AI 的审计，同一配置多跑几次看方差。</li>
+    <li><a href="#i-allstate">Allstate 遭攻击</a>业务连续性预案加上持续自动化攻击的场景。</li>
+    <li><a href="#i-stripe">Agent 佣金</a>评估 Agent 渠道前先建 AI 来源归因，合同写清退款时的佣金处理。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（10 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-18</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-safeg">Anthropic 限制 Claude 做大模型研究</a></td><td>安全对齐、RSI</td><td class="num">85</td><td>Anthropic News；Hacker News</td><td>待定</td></tr>
+      <tr><td class="num">12-17</td><td>通用</td><td>技术</td><td><span class="chip sm">神明</span></td><td><a href="#i-rattle">Anthropic 发布可验证语言 Rattle</a></td><td>形式化验证、AI 编程</td><td class="num">77</td><td>Hacker News；Trendshift</td><td>建议入书</td></tr>
+      <tr><td class="num">12-17</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-evalbp">六家团队的模型评测做法</a></td><td>评测、成本</td><td class="num">83</td><td>claude.com/resources</td><td>建议入书</td></tr>
+      <tr><td class="num">12-18</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-wbd">华纳兄弟探索的发票异常 Agent</a></td><td>多智能体、人机协作</td><td class="num">78</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-18</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-bench">公开 AI 基准的系统性缺陷</a></td><td>评测</td><td class="num">73</td><td>Hacker News</td><td>待定</td></tr>
+      <tr><td class="num">12-15</td><td>金融</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-allstate">Allstate 遭 AI 工具持续攻击</a></td><td>安全</td><td class="num">72</td><td>Hacker News；Google DeepMind</td><td>待定</td></tr>
+      <tr><td class="num">12-17</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-mistral">Mistral 5 Nano 和 Flash</a></td><td>模型发布、成本</td><td class="num">64</td><td>Hacker News</td><td>建议试用</td></tr>
+      <tr><td class="num">12-17</td><td>通用</td><td>技术</td><td><span class="chip sm">神明</span></td><td><a href="#i-conj">Claude Conjectures 生物学猜想</a></td><td>AI for Science、多智能体</td><td class="num">60</td><td>Anthropic；Hacker News</td><td>待定</td></tr>
+      <tr><td class="num">12-18</td><td>金融</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-stripe">Stripe 测试 Agent 成交佣金</a></td><td>支付、Agent</td><td class="num">74</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-18</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-wealth">小型财富管理公司用 AI 处理文书</a></td><td>产品化</td><td class="num">58</td><td>OpenAI News</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
