@@ -1,0 +1,202 @@
+<title>Nook 雷达 2026-12-23 · 内部记录</title>
+<style>
+/* 版式：一列简报，宽 880px；先给结论和“必看”，再由宏观到微观展开。三阶段用固定的三种颜色贯穿全页。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea;      /* 招熟 */
+  --dj:#3d55a3; --dj-bg:#e6eaf7;      /* 懂劲 */
+  --sm:#a1701c; --sm-bg:#f6ecd8;      /* 神明 */
+  --warn:#b4462f; --ok:#2f7d5b;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a;
+  --warn:#ef8a73; --ok:#6cc59a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a;
+  --warn:#ef8a73; --ok:#6cc59a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;letter-spacing:.01em}
+h2{font-size:23px;font-weight:900;display:flex;gap:12px;align-items:baseline}
+h2 .no{font-family:var(--f-data);font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:grid;gap:18px;min-width:0}
+.eyebrow{font-family:var(--f-data);font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+
+/* 刊头 */
+header{display:grid;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stats div{background:var(--surface);padding:12px 14px;display:grid;gap:2px}
+.stats b{font-family:var(--f-data);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);background:var(--wash);padding:8px 12px;border-radius:4px}
+
+/* 结论 */
+.thesis{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.6;padding-left:18px;border-left:4px solid var(--accent)}
+
+/* 阶段标签 */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.04em;vertical-align:2px}
+.zs{color:var(--zs);background:var(--zs-bg)} .dj{color:var(--dj);background:var(--dj-bg)} .sm{color:var(--sm);background:var(--sm-bg)}
+.pay{font-size:12px;color:var(--sm);white-space:nowrap}
+
+/* 阶段图例与分布 */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.legend div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;font-size:13px}
+.dist{display:grid;gap:10px}
+.bar{display:flex;height:30px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;color:var(--surface);min-width:0}
+.bar .zsb{background:var(--zs)} .bar .djb{background:var(--dj)} .bar .smb{background:var(--sm)}
+.matrix{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th,.matrix td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.cell{display:inline-block;min-width:34px;padding:2px 0;border-radius:4px;font-family:var(--f-data);font-weight:600}
+.c0{color:var(--muted)}
+
+/* 必看卡片 */
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:grid;gap:12px;min-width:0}
+.must-head{display:flex;gap:14px;align-items:flex-start}
+.must-no{font-family:var(--f-data);font-size:28px;font-weight:600;color:var(--muted);line-height:1}
+.must-head h3{flex:1;min-width:0}
+.kv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 14px;font-size:14px}
+.kv dt{font-weight:700;color:var(--muted);font-size:13px;padding-top:1px}
+.kv dd{margin:0;min-width:0}
+
+/* 表格 */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-weight:700;text-align:left;color:var(--muted);font-size:12px;letter-spacing:.04em;background:var(--wash)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.nowrap,th.nowrap{white-space:nowrap}
+tr.top td{background:var(--wash)}
+
+/* 依据列表 */
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.view{background:var(--wash);border-radius:6px;padding:12px 16px;font-size:14px}
+.view b{color:var(--accent)}
+.src{font-size:12.5px;color:var(--muted)}
+
+/* 图 */
+figure{margin:0;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;min-width:0}
+figcaption{font-size:12.5px;color:var(--muted)}
+.fig-title{font-weight:700;font-size:14px}
+svg text{fill:var(--ink);font-family:var(--f-body)}
+svg .t-muted{fill:var(--muted)}
+.hbar{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:13px}
+.track{display:flex;height:24px;border-radius:4px;overflow:hidden;background:var(--wash)}
+.track div{display:flex;align-items:center;padding:0 8px;font-family:var(--f-data);font-size:12px;font-weight:600;white-space:nowrap;color:var(--surface)}
+.seg-ok{background:var(--ok)} .seg-miss{background:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.subhead{display:grid;gap:6px}
+
+/* 招式 */
+.moves{counter-reset:m;display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.moves li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.moves li::before{counter-increment:m;content:counter(m);font-family:var(--f-data);font-weight:600;color:var(--muted)}
+.tag{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.shenming{background:var(--sm-bg);border-radius:8px;padding:20px 22px;font-family:var(--f-display);font-size:17px;line-height:1.8;color:var(--ink)}
+.shenming .chip{font-family:var(--f-body)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+details summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px}
+details summary:focus-visible{outline:2px solid var(--accent)}
+details > div{padding:0 0 4px}
+details .tbl{border:0;border-top:1px solid var(--line);border-radius:0}
+.ratio{display:inline-block;height:8px;background:var(--accent);border-radius:4px;vertical-align:middle}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:640px){
+  h1{font-size:27px} .thesis{font-size:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend,.two{grid-template-columns:minmax(0,1fr)}
+  .hrow{grid-template-columns:minmax(0,1fr)}
+  .moves li{grid-template-columns:24px minmax(0,1fr)} .moves li .tag{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- 内部记录，不上站点：编辑部打分、原文核对、信息源表现。build_site.py 只发布 YYYY-MM-DD.html。 -->
+<div class="wrap">
+<h1>2026-12-23 · 内部记录</h1>
+<section aria-labelledby="s-score">
+  <h2 id="s-score"><span class="no">02</span>编辑部打分</h2>
+  <p>归线和权重按模板第 4 条。技术线：影响 35%、创新 25%、实践 25%、热度 15%，乘证据系数。产品线：洞见 35%、价值 25%、证据 25%、可迁移 15%。总分 = 加权和 × 20，四舍五入取整。两条线各取前二进本期必看。周三只扫 A 层，看 12-19 之后的新条目。信息源层级按 main 上的清单，12-20 维护 PR #58 还没合并，Simon Willison 仍按 A 层扫。</p>
+  <p class="view"><b>主编的收敛</b>：四条必看讲的都是“别信表面”：技能目录的热门榜能刷，Opus 5.6 的结构化输出不再有保证，胃镜 CADe 的试验收益在门诊里没出现，OpenAI 金融版的提升主要来自检索和数据。本周两家前沿实验室同时公开了约束自家研究速度的机制（Anthropic 等待期、OpenAI 安全论证），开发者社区对 Anthropic 研究限制的反弹也很大，都放进其余条目。</p>
+  <h3 style="margin-top:8px">技术线</h3>
+  <div class="tbl"><table><thead><tr><th>#</th><th>条目</th><th class="nowrap">影响</th><th class="nowrap">创新</th><th class="nowrap">实践</th><th class="nowrap">热度</th><th class="nowrap">证据</th><th class="nowrap">总分</th><th>评语</th></tr></thead><tbody>
+    <tr class="top"><td class="num">1</td><td>skills.sh 恶意技能包</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">1.0</td><td class="num"><b>80</b></td><td>JFrog 原文和两次更新都读了；独立安全调查，攻击仍在进行；HN 247 分</td></tr>
+    <tr class="top"><td class="num">2</td><td>Claude Opus 5.6 和 Sonnet 5.6</td><td class="num">5</td><td class="num">3.5</td><td class="num">5</td><td class="num">5</td><td class="num">0.8</td><td class="num"><b>74</b></td><td>发布文、防护一节、changelog 的 Structured Outputs v2 都读了；基准自测，AA 指数经 Simon 转引；HN 822 分</td></tr>
+    <tr><td class="num">3</td><td>Anthropic 14 天等待期</td><td class="num">4.5</td><td class="num">4.5</td><td class="num">3</td><td class="num">4</td><td class="num">0.8</td><td class="num"><b>65</b></td><td>全文读了，合并同日的“AI 如何改变 AI 研究”；PYMNTS 转述 FT 称 Anthropic 内部预计 2027 年中出现 RSI，FT 付费，没有收</td></tr>
+    <tr><td class="num">4</td><td>DeepMind Agent 实时安全审查</td><td class="num">4</td><td class="num">4</td><td class="num">4.5</td><td class="num">3</td><td class="num">0.8</td><td class="num"><b>64</b></td><td>博客全文读了，白皮书没读；PYMNTS 有转述</td></tr>
+    <tr><td class="num">5</td><td>MedPreceptor 问诊监督器</td><td class="num">3.5</td><td class="num">4</td><td class="num">4</td><td class="num">1.5</td><td class="num">0.9</td><td class="num"><b>62</b></td><td>只读摘要；外挂式监督，能跨模型迁移</td></tr>
+    <tr><td class="num">6</td><td>ChatBPC 临床基因组分析基准</td><td class="num">3.5</td><td class="num">3.5</td><td class="num">4</td><td class="num">1.5</td><td class="num">0.9</td><td class="num"><b>60</b></td><td>只读摘要；“会算不会问”的结论可迁移到数据分析 Agent</td></tr>
+    <tr><td class="num">7</td><td>OpenAI 研究任务安全论证</td><td class="num">4</td><td class="num">4</td><td class="num">3.5</td><td class="num">2</td><td class="num">0.8</td><td class="num"><b>57</b></td><td>正文读了，脱敏安全论证没读；HN 只有 15 分</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:8px">产品线</h3>
+  <div class="tbl"><table><thead><tr><th>#</th><th>条目</th><th class="nowrap">洞见</th><th class="nowrap">价值</th><th class="nowrap">证据</th><th class="nowrap">可迁移</th><th class="nowrap">总分</th><th>评语</th></tr></thead><tbody>
+    <tr class="top"><td class="num">1</td><td>胃镜 CADe 真实世界研究</td><td class="num">4.5</td><td class="num">3.5</td><td class="num">4.5</td><td class="num">4</td><td class="num"><b>84</b></td><td>摘要读了；前瞻、实用型设计，8901 例，同行评审；阴性结果，和上周 RadAIBench 的结论呼应</td></tr>
+    <tr class="top"><td class="num">2</td><td>ChatGPT 金融版更新</td><td class="num">4</td><td class="num">4.5</td><td class="num">3</td><td class="num">4</td><td class="num"><b>78</b></td><td>发布文和 Hebbia 案例全文读了，Hebbia 并入；56 项投行任务是内部评测</td></tr>
+    <tr><td class="num">3</td><td>CIBC 推荐引擎 CRTeX</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num"><b>75</b></td><td>PYMNTS 免费部分读了；数字出自业绩会和投资者日，原件没读</td></tr>
+    <tr><td class="num">4</td><td>Amazon 让 Instinct 只推荐不下单</td><td class="num">4</td><td class="num">3.5</td><td class="num">3</td><td class="num">3.5</td><td class="num"><b>71</b></td><td>合并 PYMNTS 同日的 AI 购物调查；Amazon 公告没读</td></tr>
+    <tr><td class="num">5</td><td>儿科 AI 决策支持综述</td><td class="num">3.5</td><td class="num">3</td><td class="num">4</td><td class="num">3.5</td><td class="num"><b>70</b></td><td>摘要读了；医疗，同分排前</td></tr>
+    <tr><td class="num">6</td><td>开发者抵制 Anthropic 研究限制</td><td class="num">4</td><td class="num">3.5</td><td class="num">2.5</td><td class="num">4</td><td class="num"><b>70</b></td><td>HN 两帖和 Simon 原文读了；MITNC 1.1 万个仓库是 Simon 的说法，没核对</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:8px">落选</h3>
+  <div class="tbl"><table><thead><tr><th>条目</th><th>来源</th><th>理由</th></tr></thead><tbody>
+    <tr><td>LEAH：联合训练 Agent 和它的 harness</td><td>arXiv cs.LG</td><td>约 54 分；方法有意思，基准偏学术，周六论文栏可再看</td></tr>
+    <tr><td>SortinoStreet：持续交易的 LLM 交易员基准</td><td>arXiv cs.CL</td><td>约 52 分；摘要没有数字，结论是“有的能赚、难以持续”</td></tr>
+    <tr><td>SDOH 抽取：模型集成不比单个 GPT-5.2 好</td><td>medRxiv</td><td>约 51 分；用的是旧模型，结论和本期其他评测条目重复</td></tr>
+    <tr><td>PRIMER：LLM 先验指导 III 期试验</td><td>medRxiv</td><td>约 50 分；离金融、医疗产品远一步，207 个进行中试验的锁定预测值得明年回看</td></tr>
+    <tr><td>RepurAgent 药物重定位多 Agent</td><td>npj Digital Medicine</td><td>约 55 分；人在回路的设计常规，验证多为回顾性</td></tr>
+    <tr><td>Claude 宪法 v2、两份对齐技术报告</td><td>Anthropic News / Research</td><td>约 44 分；宪法新增多 Agent 协作一节，对日常行为影响小</td></tr>
+    <tr><td>GPT-6.2 Cyber 和 Daybreak 扩大访问</td><td>OpenAI News</td><td>约 56 分；ExploitBench Plus 82.7% 是自测，和上周 Krebs 一条主题重复</td></tr>
+    <tr><td>OpenAI Voyager 和 GPT-Ada、GPT-Ada 物理研究</td><td>OpenAI News</td><td>约 50 分；伙伴计划，模型不公开，客户引语多，数字少</td></tr>
+    <tr><td>Claude 看暗物质、3D Builds、项目互发消息等</td><td>Anthropic Research、claude.com/changelog</td><td>科研案例和功能更新，单条分量不够</td></tr>
+    <tr><td>企业 AI 嵌入三个以上职能的回报率 93%</td><td>PYMNTS · AI</td><td>约 57 分；9 月的旧调查，60 名高管</td></tr>
+    <tr><td>白宫、国会预发布安全测试、纽约州用 AI 简化法规</td><td>PYMNTS · AI</td><td>政策转述，没有法案原文</td></tr>
+    <tr><td>Mistral Discovery（1521 分）、Cloudflare 改 Responsible AI 页面（614 分）、Gemini 对话标题泄露（255 分）</td><td>Hacker News</td><td>研究团队成立公告、页面措辞变化、个人漏洞报告，与主线远或待核实</td></tr>
+    <tr><td>Datasette Advent 系列、safehttpx、Boris Cherny 引语</td><td>Simon Willison</td><td>个人工具和引语；Cherny 称 Anthropic 合并代码近 100% 由 Claude 写，可作周六背景</td></tr>
+    <tr><td>npj 其余 6 篇、medRxiv 其余约 12 篇、arXiv 其余约 30 篇</td><td>npj、medRxiv、arXiv</td><td>单病种模型、综述或方法常规；智能手表心脏骤停报警一篇约 52 分</td></tr>
+  </tbody></table></div>
+  <p class="muted">原文核对：13 条里 8 条读了全文或一手页面（JFrog、Anthropic 三篇、changelog、OpenAI 两篇和 Hebbia 案例、DeepMind 博客、Simon 两篇），CIBC 和 Amazon 两条读了 PYMNTS 免费部分，4 篇论文和综述只读了摘要。Opus 5.6 的 Artificial Analysis 指数经 Simon 转引，发布文的表格里也写了 65。</p>
+</section>
+<section><h2>其他</h2>
+  <details>
+    <summary>C. 信息源表现（A 层 9 个）</summary>
+    <div><div class="tbl"><table>
+      <thead><tr><th>信息源</th><th>层级</th><th>本期条目</th><th>被引用</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>OpenAI News</td><td>A</td><td class="num">8</td><td class="num">3</td><td>金融版、Hebbia、安全论证入选；文章页 301 跳转，curl 要加 -L</td></tr>
+        <tr><td>Anthropic News / Research，claude.com/resources、changelog</td><td>A</td><td class="num">约 20</td><td class="num">4</td><td>5.6 发布文在 /claude-opus-5-6-and-sonnet-5-6，不在 /news/ 路径下；Structured Outputs v2 只发在 changelog</td></tr>
+        <tr><td>Google DeepMind</td><td>A</td><td class="num">1</td><td class="num">1</td><td>安全监督 Agent 入选；RSS 日期 12-22，页面写 12-21</td></tr>
+        <tr><td>arXiv cs.CL / cs.LG / q-fin</td><td>A</td><td class="num">约 35</td><td class="num">1</td><td>只有 12-23 一批；12-21、12-22 的公告没扫到，RSS 只留当天</td></tr>
+        <tr><td>Hacker News</td><td>A</td><td class="num">148</td><td class="num">3</td><td>合并 12-19 至 12-22 四份快照和当天首页，没有缺口</td></tr>
+        <tr><td>Simon Willison</td><td>A</td><td class="num">12</td><td class="num">2</td><td>5.6 评测和 AA 引语入选；12-20 维护提议把它降到 B 层，本期又有入选，维护时再议</td></tr>
+        <tr><td>PYMNTS · AI</td><td>A</td><td class="num">约 25</td><td class="num">3</td><td>新 feed 每页只有 10 条，要翻 ?paged=2；第 3 页 XML 解析出错</td></tr>
+        <tr><td>medRxiv</td><td>A</td><td class="num">约 15</td><td class="num">1</td><td>ChatBPC 入选；文章页摘要抓不到，从 RSS 读摘要</td></tr>
+        <tr><td>npj Digital Medicine</td><td>A</td><td class="num">8</td><td class="num">2</td><td>胃镜 CADe、儿科综述入选，结束上期空缺</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">GitHub Trending 经 Trendshift 能读（周三不在 A 层，只看了一眼）：榜上有 anthropics/crypto-notes、NVIDIA/NOCA 等，没有入选。</p></div>
+  </details>
+</section>
+</div>
+</body>
+</html>
