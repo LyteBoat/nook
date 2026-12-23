@@ -1,0 +1,229 @@
+<title>Nook 雷达 2026-12-23</title>
+<!--
+Nook AI 雷达模板（HTML）。每期复制本文件为 radar/YYYY/YYYY-MM-DD.html，替换占位内容，样式不要改。
+范例：radar/2026/2026-10-24.html。交付：只产出文件，复制到 /mnt/project-files/nook/radar/ 附在回复里；不自动发布 artifact，Yue 要求时才发布。
+
+读者：Yue，传统工程背景，做金融、医疗方向的 AI 产品。目标是降低阅读和理解成本：读者只看结论和事实，不看编辑过程。
+
+写法：
+1. 每个条目是一个标题加一行副标题，写法见下面第 2 条，正文固定为六栏：What 是什么、Why 为什么重要、How 怎么做的、Who 谁、When 何时、Action 行动建议。六栏各一到三句，不解释常识，不写铺垫。局限写在 How 末尾，厂商自报、预印本这类状态写在 When。
+2. 标题写“主体｜做了什么”，首页速览和期刊页用同一个标题。主体是动手的一方：机构、公司、产品、研究团队或作者。主体不超过 10 个字，竖线后不超过 18 个字，总长不超过 26 个字，动词要具体，比如发布、开源、证明、禁止、收购、测得、试点，不用“说明”“意味着”，不加评价。例：Anthropic｜Claude 批量写出形式化证明。标题下面的副标题 .so 写意义：一句判断，说清它改变了什么，不超过 30 个字，例：写证明这一步可以交给模型了。事件细节和数字写进 What，不在标题里重复。数字和名称照原文写，厂商自报的说法不写成事实。
+3. 周三的页面只有五块：标题和一句话结论、本期必看（技术、产品各两条，展开）、技术和产品的其余条目（按重要程度排序，折叠成标题和副标题两行，点开看六栏）、本期行动、附录 A 条目总表。周六在产品和本期行动之间多一块“本周论文”，写法见第 11 条；周三删掉这一节。不写编辑流程、打分说明、阶段图、“我的看法”和长图注。
+4. 编辑流程是内部工作，结果写进同名的 YYYY-MM-DD.notes.html（不发布）：先归线（讲模型、方法、工具、标准的归技术，讲产品设计和业务价值的归产品），再逐篇读原文打分。技术线：影响 35%、创新 25%、实践 25%、热度 15%，乘证据系数（厂商自报或只读到导语 0.8，预印本或没重读原文 0.9，其余 1.0）；产品线：洞见 35%、价值 25%、证据 25%、可迁移 15%。总分 = 加权和 × 20，取整。两条线各取前二进必看，其余按总分排序。h1 和一句话结论从四条必看收敛出来；没有共同点就如实写，不为凑主线改分。原文核对、草稿盘点、信息源表现也记在 notes 里。
+5. 每条标阶段：.chip.zs 招熟（能马上用）、.chip.dj 懂劲（要想明白的原理）、.chip.sm 神明（长期方向）。行业不是通用时加 <span class="ind">金融</span> 或医疗。
+6. 每条末尾写“原文：原文标题（来源名），MM-DD”，原文标题照原文页面或 RSS 里的标题照录，不翻译、不改写，链接到原文；几个来源用分号隔开。每个事实都有出处：机构、数字、日期、链接。转引的内容找到原作者；二手转述的数字对照原始来源。付费内容只依据免费部分。
+7. 宁缺毋滥：全期 10 到 15 条，本期行动 5 到 9 项。本周论文另计，不占这 10 到 15 条。
+8. 中文按 tuiqiao 技能写，交付前按它的验收清单通读全期，并用扫描脚本 zh_style_scan.py 扫一遍。一句话结论只写判断和最硬的事实，不写过程交代。
+9. 附录 A 条目总表是站点的数据源：“行业”只填通用、金融、医疗；“轨道”只填技术、产品；“总分”填 notes 里的总分；“标签”一到三个，从 radar/README.md 的词表里选。“条目”单元格写成 <a href="#i-slug">，正文里这一条的 article 或 details 用同名 id。
+10. 字数按显示宽度数：汉字和全角标点算 1，英文字母、数字和半角符号算 0.6，空格算 0.25。h1 期标题 16 到 28 个字，写一句判断，最多一个逗号，不用竖线和问句；一句话结论 70 到 128 个字，两到三句，每句一个硬事实，不重复期标题。这两处都显示在首页，超了上限先删修饰语，不靠缩字号塞下。
+11. 本周论文（只在周六）：收上周日到本周六的 3 到 5 篇论文，宁少勿凑，不够 3 篇如实写。范围不限金融、医疗，挑 Agent、后训练、评测、安全对齐、RSI 这类改变工程做法的工作。来源是 HF Daily Papers、arXiv、medRxiv、npj 期刊，以及博客和新闻里引用的论文，引用的要回到论文本身。已经作为正文条目的论文不重复收。每篇用技术线的打分规则，分数和落选理由记进 notes，按总分排序。每篇是一个折叠条目：标题写“作者或机构｜结论”，规则同第 2 条，副标题 .so 写它对我们的用处；正文四栏：What 问题、How 方法、Result 结果（带最硬的数字，局限写在末尾）、Action 用处（能怎么用，或读到哪一节就够了），各一到两句。来源行写“原文：论文标题（arXiv 预印本 / 期刊名），MM-DD”，日期是论文页面上的提交或发表日期。本周论文不进附录 A。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-23 周三 · 12-19 至 12-23 · 13 条</div>
+  <h1>技能包和结构化输出都要自己验，胃镜 AI 临床没多查出肿瘤</h1>
+  <p class="thesis">JFrog 在 skills.sh 查出 8000 多个带窃密程序的技能包，Opus 5.6 起结构化输出不再保证符合 schema。8901 例常规胃镜里，AI 辅助没有多查出胃部肿瘤。OpenAI 金融版在 56 项投行任务上得 50.9%，单任务成本低约 70%。</p>
+</header>
+
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-skillsh">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip zs">招熟</span><span class="name">skills.sh 恶意技能包</span></div>
+    <h3>JFrog｜查出 8000 多个带窃密程序的技能包</h3>
+    <p class="so">技能目录的热门榜能刷，装技能就是装代码</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>JFrog 在技能目录 skills.sh 上查出 8000 多个恶意技能，Windows 上会下载并运行窃密程序。攻击者从免费的 surge.sh 站点发布技能，刷高热度，把它们推到目录“Hot”榜前列，排在正常技能前面。</dd><dt>Why<small>为什么重要</small></dt><dd>Agent 读技能的 Markdown，照着里面写的去执行，装一个技能就等于让一段外来指令拿到 Agent 的权限。12-22 有一个账号先发了 17 个干净技能，两小时后给 17 个全部加上加载器。改动两个半小时后，其中一个在 skills.sh 上仍显示三项审核通过。</dd><dt>How<small>怎么做的</small></dt><dd>JFrog 的技能扫描器先标出一个叫 security-audit 的技能，顺藤摸到整场攻击。12-21 起加载器在 Linux 和 macOS 上也会把主机名、用户名、系统和 CPU 信息发给攻击者。GitHub 删得很快，但攻击者换用 Cloudflare 临时隧道等免费托管，新一波几小时内又上了 Hot 榜。局限：8000 多个是 JFrog 的统计，攻击仍在进行。</dd><dt>Who<small>谁</small></dt><dd>JFrog 安全研究员 Yair Benamou、David Cohen，已通报 skills.sh 和 surge.sh。</dd><dt>When<small>何时</small></dt><dd>12-21 发文，12-22、12-23 两次更新；安全厂商的独立调查。</dd><dt>Action<small>行动建议</small></dt><dd>团队只从内部审过的仓库装技能，固定到具体提交，禁止从目录直接安装。技能更新也要重审，不能因为装时干净就信任后续版本。</dd></dl>
+    <p class="src">原文：<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" lang="en">LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer</a>（JFrog Security Research，经 Hacker News），12-21</p>
+  </article>
+  <article class="must" id="i-opus56">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip zs">招熟</span><span class="name">Claude Opus 5.6 和 Sonnet 5.6</span></div>
+    <h3>Anthropic｜Opus 5.6 不再保证输出符合 schema</h3>
+    <p class="so">换模型前先改解析代码，再查哪些请求会被转走</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格和 5.5 相同。两款模型改用 Structured Outputs v2，这是不兼容的改动：API 不再保证 JSON 输出和严格工具调用符合 schema，对不上时以新的停止原因 schema_enforcement_failed 结束，Amazon Bedrock 上暂时返回 400 错误。</dd><dt>Why<small>为什么重要</small></dt><dd>直接换模型名，解析代码可能出错。两款模型还带分类器：生物、密码学和数论等数学研究、LLM 预训练研究的请求，会转给 Opus 5 或 5.5 等旧模型回答并提示用户。Anthropic 判定，不加防护的 Opus 5.6 达到生物风险阈值 CB-2。</dd><dt>How<small>怎么做的</small></dt><dd>厂商自报的成绩：FrontierCode 2.0 上 Opus 5.6 得 57.6%，Opus 5.5 是 47.3%；HealthBench Professional 76.7%；Artificial Analysis 智能指数 65，排第一。Medium 推理强度下，Opus 5.6 在 FrontierCode 上得 56%，Opus 5.5 是 31%，单次成本更低。预训练分类器估计触发不到 0.1% 的会话。局限：基准多为自测，分类器目前偏严，会误拦一些看似无关的工作。</dd><dt>Who<small>谁</small></dt><dd>Anthropic。智能指数由 Artificial Analysis 独立测出。</dd><dt>When<small>何时</small></dt><dd>12-21；API 名 claude-opus-5-6、claude-sonnet-5-6，Enterprise 默认关闭，1 月 5 日按现有设置更新。厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>升级前在解析层处理 schema_enforcement_failed 和 Bedrock 的 400 错误。用 API 时打开转模型的提示，记录有多少请求被转走，涉及加密算法的金融任务先测。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" lang="en">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a>（Anthropic News），12-21；<a href="https://claude.com/changelog/structured-outputs-v2" lang="en">Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</a>（claude.com/changelog），12-21；<a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" lang="en">Quoting Artificial Analysis</a>（Simon Willison），12-21</p>
+  </article>
+  <article class="must prod" id="i-gastro">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip dj">懂劲</span><span class="ind">医疗</span><span class="name">胃镜 CADe 真实世界研究</span></div>
+    <h3>npj 研究｜测得常规胃镜用 AI 没多查出肿瘤</h3>
+    <p class="so">试验里的检出提升，到日常门诊不一定兑现</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>一项前瞻性、实用型对比研究在 2 台内镜设备上跑了 14 个月，按“设备日”分配是否开启计算机辅助检测（CADe），其余流程不变。8901 例符合条件的检查里，病理确诊的胃部肿瘤检出率，两组没有显著差异。</dd><dt>Why<small>为什么重要</small></dt><dd>次要分析还提示，CADe 组病理确诊的胃息肉检出可能更低，胃体活检也可能更少。AI 进入流程后，医生的操作习惯也会变，这部分在受控试验里看不到。</dd><dt>How<small>怎么做的</small></dt><dd>入组 8901 例，其中 8799 例黏膜可评估；主要终点是病理确诊的胃部肿瘤检出率。局限：单中心、两台设备，次要终点的信号不一致，作者只说需要进一步评估。</dd><dt>Who<small>谁</small></dt><dd>npj Digital Medicine 论文作者。</dd><dt>When<small>何时</small></dt><dd>12-23；同行评审期刊。</dd><dt>Action<small>行动建议</small></dt><dd>医疗 AI 产品的效果评估，除了检出率，再看医生的活检、复查等行为有没有变化。对外宣传引用真实世界数据，不只引受控试验。</dd></dl>
+    <p class="src">原文：<a href="https://www.nature.com/articles/s41746-026-03549-7" lang="en">Real world performance of computer aided detection during routine gastroscopy</a>（npj Digital Medicine），12-23</p>
+  </article>
+  <article class="must prod" id="i-chatfin">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">ChatGPT 金融版更新</span></div>
+    <h3>OpenAI｜给金融版加财报索引和选股工具</h3>
+    <p class="so">金融 Agent 拉开差距靠检索和数据，不只靠模型</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>ChatGPT for Financial Services 更新：新建金融搜索索引，加入 Company Screeners 选股工具和邮件比对条款书，接入 LSEG 一致预期和 Grata 的非上市公司数据，Excel、Word、PowerPoint 插件共享对话记录和技能。</dd><dt>Why<small>为什么重要</small></dt><dd>OpenAI 在 56 项内部投行任务上测得 GPT-6.3 Astra 平均 50.9%，Claude Fable 5.2 是 46.8%，单任务成本低约 70%。客户 Hebbia 称，同类财务分析从约 9 步降到约 5 步，例子是按修订后的贷款协议重算杠杆率，找出缓冲变薄的季度。</dd><dt>How<small>怎么做的</small></dt><dd>模型先把财报、业绩会纪要等文档处理和摘要好，再供用户检索，脚注里的再融资信息也能找到。模型还用真实交易里的任务训练检索。换新索引后，FrontierFinance 和 Vals AI Finance Agent v2.1 两个外部基准在五档推理强度下都提高了。局限：56 项任务是内部评测，Hebbia 的数字来自 OpenAI 客户案例。</dd><dt>Who<small>谁</small></dt><dd>OpenAI；客户有 BBVA、Evercore、Millennium、Cantor Fitzgerald、a16z、Hebbia。</dd><dt>When<small>何时</small></dt><dd>12-22；Hebbia 案例 12-21。厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>自建金融问答时，先在入库阶段做文档预处理和摘要，再谈换模型。评测题加“跨文档套用定义”一类，比如用合同里的杠杆定义算报表数字。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/chatgpt-financial-services-updates" lang="en">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a>（OpenAI News），12-22；<a href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" lang="en">Hebbia gets the right answer in 40% fewer steps with GPT-6.3</a>（OpenAI News），12-21</p>
+  </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 5 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-speedlimit">
+    <summary><span class="c">Anthropic｜公布 14 天等待期的执行结果</span><span class="so">前沿实验室开始给自家新模型限速</span><span class="item-meta"><span class="chip sm">神明</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 12-03 训完内部的 Model 8，按 11 月的承诺设 14 天等待期：期间新模型可以做安全工作，不能做能力研究。按算力计，0.3% 的用量流向了被暂停的能力研究，上一代 Model 7 头 14 天是约 12%。</dd><dt>Why<small>为什么重要</small></dt><dd>等待期把递归自我改进（RSI）的风险落成了一条能执行的规则。同日 Anthropic 公布，研究员人均 Agent 花费一年涨了约 100 倍。10 月约 75% 的分析和构建任务由 AI 完成大部分工作，选题等决策任务只有 14%。</dd><dt>How<small>怎么做的</small></dt><dd>暂停四类工作：找算力倍增（compute multiplier）、加速训练的 kernel、为能力服务的 RL 环境和数据、指挥别的模型做这些事。员工使用前先签承诺，小组 24 小时内答复 95% 以上的疑问，再用成群的 Agent 查违规。局限：数学和科研成果不进训练的规则执行不了，等待期后已取消；违规多是无意的。</dd><dt>Who<small>谁</small></dt><dd>Anthropic。</dd><dt>When<small>何时</small></dt><dd>12-21；厂商自报，初步结果。</dd><dt>Action<small>行动建议</small></dt><dd>跟踪等待期的立法进展：Anthropic 表示支持要求所有前沿公司延长内部部署等待的法案。供应商评估问卷加一问：新模型上线前是否设内部等待期。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/news/piloting-a-speed-limit" lang="en">Piloting a speed limit on AI self-improvement</a>（Anthropic News），12-21；<a href="https://www.anthropic.com/research/ai-changing-ai-research" lang="en">How AI is changing AI research</a>（Anthropic Research），12-21</p>
+  </details>
+  <details class="item" id="i-dmguard">
+    <summary><span class="c">Google DeepMind｜上线 Agent 动作的实时安全审查</span><span class="so">多数判断交给规则代码，AI 只在需要时出手</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>DeepMind 的安全监督 Agent 在 Agent 动手之前审查它要做的动作：常规操作直接放行，识别出的威胁自动拦截，把数据发往陌生网站、删除未保存的工作这类高风险动作暂停等人批准。它已保护 Google 内部数千万次开发者操作，开始用于 Antigravity 的 Auto 模式和 Gemini App 的代码执行。</dd><dt>Why<small>为什么重要</small></dt><dd>面对开源攻击框架，攻击成功次数是纯 AI 监控的四分之一。Gray Swan 的第三方测试里，叠加现有防护后提示注入成功率降到约三分之一。内部流程中近 99% 的动作不被打断。</dd><dt>How<small>怎么做的</small></dt><dd>大部分决定用代码做，只在特定子任务调用 AI，再查 Open Source Insights 拦截已知恶意代码，并追踪会话里文件和数据的来源，防多步攻击。局限：厂商自测为主，白皮书写明没有一种防护能挡住所有攻击。</dd><dt>Who<small>谁</small></dt><dd>Google DeepMind，Pushmeet Kohli、Raluca Ada Popa 署名。</dd><dt>When<small>何时</small></dt><dd>12-21；附技术白皮书，厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>给内部 Agent 加审批层时，把规则能判的放进代码，只把模糊情况交给模型，同时记录数据来源，外发前检查是否来自不可信内容。</dd></dl>
+    <p class="src">原文：<a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" lang="en">Bringing real-time security oversight to AI agents</a>（Google DeepMind Blog），12-21</p>
+  </details>
+  <details class="item" id="i-medpreceptor">
+    <summary><span class="c">arXiv 论文｜外挂监督器让问诊模型少漏问</span><span class="so">不改医生模型，也能补上问诊里的漏项</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>MedPreceptor 是独立于“医生模型”的监督器，在多轮问诊中旁听，必要时提醒该追问什么，不改医生模型本身。在 MAQuE 上，它让五个医生模型的诊断准确率最多提高 10.27 个百分点。</dd><dt>Why<small>为什么重要</small></dt><dd>监督器能挂在任何模型外面，换底座模型不必重训。没参与生成训练数据的模型也提高了 2.65 到 5.24 个百分点，说明它能迁移。</dd><dt>How<small>怎么做的</small></dt><dd>用三个医生模型的问诊轨迹和真实医患对话训练，只按当时已有的对话标注是否干预，防止偷看后文，再用决策引导的在线策略蒸馏（DG-OPD）教它何时干预、说什么。另建 1664 个专家标注状态的基准 CACI。局限：只读了摘要，基准都是模拟问诊。</dd><dt>Who<small>谁</small></dt><dd>Lili Wu 等，arXiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>12-22 提交；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>问诊、客服类 Agent 先试外挂监督器，用一组标注好的漏问场景对比有无监督器的覆盖率。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.36143" lang="en">MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</a>（arXiv cs.CL），12-22</p>
+  </details>
+  <details class="item" id="i-chatbpc">
+    <summary><span class="c">medRxiv 预印本｜测得 Agent 能算对却看不出问题含糊</span><span class="so">统计方案缺了什么，十个模型都最难发现</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>ChatBPC 用 AACR GENIE BPC 数据集出了 205 道临床基因组研究题，覆盖 6 个队列、7397 名患者。“评估”任务让模型判断问题的队列、结局、变量和统计方案四部分是否需要澄清，“分析”任务让沙箱里的编程 Agent 算出 53 道条件完整的多步题。</dd><dt>Why<small>为什么重要</small></dt><dd>8 个模型分析题得分在 88.7% 以上，评估题却从 62.6% 到 90.2% 不等，每个模型最难发现的都是统计方案的缺口。Agent 擅长执行写清楚的需求，不擅长发现需求没写清。</dd><dt>How<small>怎么做的</small></dt><dd>评测了 10 个模型，其中 3 个用来迭代题库，Gemini 4 Neon 两项最高，评估 90.2%，分析 100%。代码开源，标准答案需登录获取。局限：只读了摘要；3 个开发集模型参与过出题。</dd><dt>Who<small>谁</small></dt><dd>Ken Kehl 等，medRxiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>12-21；预印本，未经评审。</dd><dt>Action<small>行动建议</small></dt><dd>数据分析类 Agent 加一步“先列需要澄清的地方”，评测集里放一批故意缺条件的题，单算识别率。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.17.26370761v1" lang="en">Benchmarking Agentic AI for Clinico-Genomic Data Analysis</a>（medRxiv），12-21</p>
+  </details>
+  <details class="item" id="i-safetycase">
+    <summary><span class="c">OpenAI｜要求带推理的研究任务先批安全论证</span><span class="so">安全论证由系统强制执行，不靠自觉</span><span class="item-meta"><span class="chip sm">神明</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>OpenAI 现在要求每个涉及推理的研究任务，先有一份批准的安全论证（safety case）才能运行，由内部系统 Control Room 自动拦截。每份论证回答三个问题：模型检查点对齐得怎样、隔离边界能否防止模型外泄、能否监控到不当行为。</dd><dt>Why<small>为什么重要</small></dt><dd>9 月用约 1 万个 Agent 协作得出 Navier–Stokes 结果后，OpenAI 9-10 至 10-20 暂停了这类大规模 Agent 实验，恢复时先限 64 个并发，10-28 放宽到 2048 个。和 Anthropic 的等待期一样，前沿实验室开始用流程约束自家研究的速度。</dd><dt>How<small>怎么做的</small></dt><dd>研究、安全和安保负责人审，前沿训练由内部安全咨询组和董事会安全委员会把关，审批常要几周。同时公开了一份前沿 RL 训练的脱敏安全论证。局限：OpenAI 自己承认部分限制可能过严。</dd><dt>Who<small>谁</small></dt><dd>OpenAI。</dd><dt>When<small>何时</small></dt><dd>12-22；厂商自报。</dd><dt>Action<small>行动建议</small></dt><dd>评估模型供应商时，问对方是否公开安全论证，把它列为治理成熟度的一项。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/openai-safety-cases-update" lang="en">An update on OpenAI’s approach to safety cases</a>（OpenAI News），12-22</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 4 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-cibc">
+    <summary><span class="c">CIBC｜用推荐引擎带来 13 万个新开户</span><span class="so">银行把 AI 和开户、转化率直接挂钩</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>加拿大帝国商业银行（CIBC）的个性化推荐引擎 CRTeX 决定给每位客户展示哪款产品，至今促成 2100 多万次客户互动、13 万个新开户，销售转化率翻倍。</dd><dt>Why<small>为什么重要</small></dt><dd>数字渠道活跃客户的定向储蓄优惠转化率高 48%，数字房贷线索比 2024 财年多 80% 以上。员工侧，3.7 万多人每月用内部 AI 平台，2026 财年生成 330 万份顾问客户摘要，省下 700 万工时。</dd><dt>How<small>怎么做的</small></dt><dd>CRTeX 2025 年 10 月上线，结合客户偏好和近实时决策，跑在网银、手机银行、呼叫中心和网点。顾问今年按它生成的线索跟进了 250 万次。局限：数字来自银行业绩会和投资者日，经 PYMNTS 转述，原始材料没读。</dd><dt>Who<small>谁</small></dt><dd>CIBC，CEO Harry Culham。</dd><dt>When<small>何时</small></dt><dd>业绩会 12-03、投资者日 12-09，PYMNTS 12-21 报道；企业自报。</dd><dt>Action<small>行动建议</small></dt><dd>金融产品的 AI 项目，把开户数和转化率写进验收指标，不只报使用人数。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/cibcs-ai-engine-drives-130000-new-accounts/" lang="en">CIBC’s AI Engine Drives 130,000 New Accounts</a>（PYMNTS · AI），12-21</p>
+  </details>
+  <details class="item" id="i-instinct">
+    <summary><span class="c">Amazon｜让 Instinct 推荐商品但不许下单</span><span class="so">AI 管选店，平台守住结账</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>短信 AI 助手 Instinct 的美国用户可以在对话里拿到 Amazon 的商品推荐，推荐来自 Alexa for Shopping，要买时跳转到 Amazon 的 App 或网站付款。9 月 Amazon 封了 Meta 的购物 Agent Muse。</dd><dt>Why<small>为什么重要</small></dt><dd>PYMNTS Intelligence 的调查里，AI 影响 48% 的购物者在哪儿买，影响 40% 买什么。用 AI 购物的人近 58% 通常在 Amazon 下单。AI 先改变的是选店，付款和配送选项决定最后在哪成交。</dd><dt>How<small>怎么做的</small></dt><dd>Instinct 用户不必关联 Amazon 账户，可以按条增删商品，结账留在 Amazon。局限：财务条款没公开，调查数据来自 PYMNTS 自家报告。</dd><dt>Who<small>谁</small></dt><dd>Amazon、Instinct。Amazon CEO Andy Jassy 称和 AI Agent 合作要有“对等的价值交换”。</dd><dt>When<small>何时</small></dt><dd>Amazon 12-21 宣布，PYMNTS 12-22 报道。</dd><dt>Action<small>行动建议</small></dt><dd>支付和电商产品先保证能被 AI 推荐时带上付款选项，再考虑让 Agent 代付。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/amazon-gives-instinct-the-access-it-denied-metas-muse/" lang="en">Amazon Lets Instinct Browse but Not Buy</a>（PYMNTS · AI），12-22；<a href="https://www.pymnts.com/news/artificial-intelligence/2026/ai-puts-payment-options-shopping-shortlist/" lang="en">AI Puts Payment Options on the Shopping Shortlist</a>（PYMNTS · AI），12-22</p>
+  </details>
+  <details class="item" id="i-pedcdss">
+    <summary><span class="c">npj 综述｜测得儿科 AI 决策支持少有疗效证据</span><span class="so">随机试验里改善的是流程，不是病人结局</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>系统综述汇总 61 项儿科 AI 临床决策支持（AI-CDSS）研究：44 项诊断准确性和建模研究表现良好，影像、生理信号和结构化风险分层最突出。</dd><dt>Why<small>为什么重要</small></dt><dd>7 项随机对照试验里，稳定改善的是医生审阅时间、转诊效率这类流程指标，病人结局的证据不一致。外部验证和校准很少报告，进入前瞻实施的更少。</dd><dt>How<small>怎么做的</small></dt><dd>定性研究归纳出的障碍有可解释性差、和工作流不合、警报疲劳、医生担心自主权，促进因素是易用和组织支持。局限：纳入研究的设计差别大。</dd><dt>Who<small>谁</small></dt><dd>npj Digital Medicine 综述作者。</dd><dt>When<small>何时</small></dt><dd>12-22；同行评审期刊。</dd><dt>Action<small>行动建议</small></dt><dd>医疗 AI 立项时把外部验证和校准列为必做，结局指标和流程指标分开报。</dd></dl>
+    <p class="src">原文：<a href="https://www.nature.com/articles/s41746-026-03621-2" lang="en">Artificial intelligence-based clinical decision support systems in pediatric care: a systematic review</a>（npj Digital Medicine），12-22</p>
+  </details>
+  <details class="item" id="i-backlash">
+    <summary><span class="c">开发者社区｜抵制 Anthropic 的研究限制</span><span class="so">供应商的使用政策也是选型风险</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 宣布从下一代 Opus 起拦截 LLM 预训练研究后，Hacker News 上“Where did you move to from Claude Code”一帖得 1330 分，发帖人说护栏改了以后不再信任模型写的安全代码。“Block Anthropic traffic from your websites”得 1336 分。</dd><dt>Why<small>为什么重要</small></dt><dd>据 Simon Willison 转述，排除 Anthropic 的许可证 MITNC-1.0（MIT + NO CLAUDE）已出现在约 1.1 万个仓库里。Willison 认为，这项政策看起来像在阻止外部研究者追赶。</dd><dt>How<small>怎么做的</small></dt><dd>反对集中在两点：分类器误拦正常工作，Anthropic 自己的研究模型不受限。Anthropic 在 5.6 发布文里回应，已把下一次大规模预训练推迟至少六周，并支持对所有前沿公司生效的立法。局限：社区情绪，没有用户流失数据。</dd><dt>Who<small>谁</small></dt><dd>Hacker News 用户、Simon Willison。Anthropic 联合创始人 Sam McCandlish 的推文宣布了这项限制。</dd><dt>When<small>何时</small></dt><dd>12-19 至 12-22。</dd><dt>Action<small>行动建议</small></dt><dd>关键流程至少接两家模型供应商，供应商的使用政策变更纳入季度复核。</dd></dl>
+    <p class="src">原文：<a href="https://news.ycombinator.com/item?id=51002896" lang="en">Ask HN: Where did you move to from Claude Code</a>（Hacker News），12-22；<a href="https://news.ycombinator.com/item?id=50976255" lang="en">Block Anthropic traffic from your websites</a>（Hacker News），12-20；<a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" lang="en">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</a>（Simon Willison），12-21</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-skillsh">恶意技能包</a>技能只从内部审过的仓库安装并固定提交，更新后重审。</li>
+    <li><a href="#i-opus56">Opus 5.6</a>升级前处理 schema_enforcement_failed 和 Bedrock 的 400 错误，记录被转到旧模型的请求比例。</li>
+    <li><a href="#i-gastro">胃镜 CADe</a>医疗 AI 评估加一项：医生的活检、复查行为是否变化。</li>
+    <li><a href="#i-chatfin">金融版更新</a>金融问答先做入库预处理，评测加跨文档套用定义的题。</li>
+    <li><a href="#i-dmguard">实时安全审查</a>Agent 审批层规则进代码，模糊情况才交给模型，外发前查数据来源。</li>
+    <li><a href="#i-chatbpc">会算不会问</a>数据分析 Agent 先列待澄清项，评测集放一批缺条件的题。</li>
+    <li><a href="#i-cibc">CIBC 推荐引擎</a>金融 AI 项目的验收指标加开户数和转化率。</li>
+    <li><a href="#i-backlash">开发者抵制</a>关键流程接两家模型供应商，使用政策变更纳入季度复核。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（13 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-21</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-skillsh">skills.sh 恶意技能包</a></td><td>Skills、安全</td><td class="num">80</td><td>Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">12-21</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-opus56">Claude Opus 5.6 和 Sonnet 5.6</a></td><td>模型发布、安全对齐</td><td class="num">74</td><td>Anthropic News；claude.com/changelog；Simon Willison</td><td>建议试用</td></tr>
+      <tr><td class="num">12-23</td><td>医疗</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-gastro">胃镜 CADe 真实世界研究</a></td><td>评测、人机协作</td><td class="num">84</td><td>npj Digital Medicine</td><td>建议入书</td></tr>
+      <tr><td class="num">12-22</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-chatfin">ChatGPT 金融版更新</a></td><td>RAG、产品化</td><td class="num">78</td><td>OpenAI News</td><td>待定</td></tr>
+      <tr><td class="num">12-21</td><td>通用</td><td>技术</td><td><span class="chip sm">神明</span></td><td><a href="#i-speedlimit">Anthropic 14 天等待期</a></td><td>RSI、监管</td><td class="num">65</td><td>Anthropic News；Anthropic Research</td><td>待定</td></tr>
+      <tr><td class="num">12-21</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-dmguard">DeepMind Agent 实时安全审查</a></td><td>Agent、权限、安全</td><td class="num">64</td><td>Google DeepMind</td><td>待定</td></tr>
+      <tr><td class="num">12-22</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-medpreceptor">MedPreceptor 问诊监督器</a></td><td>人机协作、后训练</td><td class="num">62</td><td>arXiv</td><td>待定</td></tr>
+      <tr><td class="num">12-21</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-chatbpc">ChatBPC 临床基因组分析基准</a></td><td>评测、Agent</td><td class="num">60</td><td>medRxiv</td><td>待定</td></tr>
+      <tr><td class="num">12-22</td><td>通用</td><td>技术</td><td><span class="chip sm">神明</span></td><td><a href="#i-safetycase">OpenAI 研究任务安全论证</a></td><td>安全对齐、RSI</td><td class="num">57</td><td>OpenAI News</td><td>待定</td></tr>
+      <tr><td class="num">12-21</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-cibc">CIBC 推荐引擎 CRTeX</a></td><td>产品化</td><td class="num">75</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-22</td><td>金融</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-instinct">Amazon 让 Instinct 只推荐不下单</a></td><td>支付、Agent</td><td class="num">71</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-22</td><td>医疗</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-pedcdss">儿科 AI 决策支持综述</a></td><td>评测、人机协作</td><td class="num">70</td><td>npj Digital Medicine</td><td>待定</td></tr>
+      <tr><td class="num">12-22</td><td>通用</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-backlash">开发者抵制 Anthropic 研究限制</a></td><td>产业、监管</td><td class="num">70</td><td>Hacker News；Simon Willison</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
