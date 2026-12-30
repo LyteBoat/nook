@@ -1,0 +1,223 @@
+<title>Nook 雷达 2026-12-30</title>
+<!--
+Nook AI 雷达模板（HTML）。每期复制本文件为 radar/YYYY/YYYY-MM-DD.html，替换占位内容，样式不要改。
+范例：radar/2026/2026-10-24.html。交付：只产出文件，复制到 /mnt/project-files/nook/radar/ 附在回复里；不自动发布 artifact，Yue 要求时才发布。
+
+读者：Yue，传统工程背景，做金融、医疗方向的 AI 产品。目标是降低阅读和理解成本：读者只看结论和事实，不看编辑过程。
+
+写法：
+1. 每个条目是一个标题加一行副标题，写法见下面第 2 条，正文固定为六栏：What 是什么、Why 为什么重要、How 怎么做的、Who 谁、When 何时、Action 行动建议。六栏各一到三句，不解释常识，不写铺垫。局限写在 How 末尾，厂商自报、预印本这类状态写在 When。
+2. 标题写“主体｜做了什么”，首页速览和期刊页用同一个标题。主体是动手的一方：机构、公司、产品、研究团队或作者。主体不超过 10 个字，竖线后不超过 18 个字，总长不超过 26 个字，动词要具体，比如发布、开源、证明、禁止、收购、测得、试点，不用“说明”“意味着”，不加评价。例：Anthropic｜Claude 批量写出形式化证明。标题下面的副标题 .so 写意义：一句判断，说清它改变了什么，不超过 30 个字，例：写证明这一步可以交给模型了。事件细节和数字写进 What，不在标题里重复。数字和名称照原文写，厂商自报的说法不写成事实。
+3. 周三的页面只有五块：标题和一句话结论、本期必看（技术、产品各两条，展开）、技术和产品的其余条目（按重要程度排序，折叠成标题和副标题两行，点开看六栏）、本期行动、附录 A 条目总表。周六在产品和本期行动之间多一块“本周论文”，写法见第 11 条；周三删掉这一节。不写编辑流程、打分说明、阶段图、“我的看法”和长图注。
+4. 编辑流程是内部工作，结果写进同名的 YYYY-MM-DD.notes.html（不发布）：先归线（讲模型、方法、工具、标准的归技术，讲产品设计和业务价值的归产品），再逐篇读原文打分。技术线：影响 35%、创新 25%、实践 25%、热度 15%，乘证据系数（厂商自报或只读到导语 0.8，预印本或没重读原文 0.9，其余 1.0）；产品线：洞见 35%、价值 25%、证据 25%、可迁移 15%。总分 = 加权和 × 20，取整。两条线各取前二进必看，其余按总分排序。h1 和一句话结论从四条必看收敛出来；没有共同点就如实写，不为凑主线改分。原文核对、草稿盘点、信息源表现也记在 notes 里。
+5. 每条标阶段：.chip.zs 招熟（能马上用）、.chip.dj 懂劲（要想明白的原理）、.chip.sm 神明（长期方向）。行业不是通用时加 <span class="ind">金融</span> 或医疗。
+6. 每条末尾写“原文：原文标题（来源名），MM-DD”，原文标题照原文页面或 RSS 里的标题照录，不翻译、不改写，链接到原文；几个来源用分号隔开。每个事实都有出处：机构、数字、日期、链接。转引的内容找到原作者；二手转述的数字对照原始来源。付费内容只依据免费部分。
+7. 宁缺毋滥：全期 10 到 15 条，本期行动 5 到 9 项。本周论文另计，不占这 10 到 15 条。
+8. 中文按 tuiqiao 技能写，交付前按它的验收清单通读全期，并用扫描脚本 zh_style_scan.py 扫一遍。一句话结论只写判断和最硬的事实，不写过程交代。
+9. 附录 A 条目总表是站点的数据源：“行业”只填通用、金融、医疗；“轨道”只填技术、产品；“总分”填 notes 里的总分；“标签”一到三个，从 radar/README.md 的词表里选。“条目”单元格写成 <a href="#i-slug">，正文里这一条的 article 或 details 用同名 id。
+10. 字数按显示宽度数：汉字和全角标点算 1，英文字母、数字和半角符号算 0.6，空格算 0.25。h1 期标题 16 到 28 个字，写一句判断，最多一个逗号，不用竖线和问句；一句话结论 70 到 128 个字，两到三句，每句一个硬事实，不重复期标题。这两处都显示在首页，超了上限先删修饰语，不靠缩字号塞下。
+11. 本周论文（只在周六）：收上周日到本周六的 3 到 5 篇论文，宁少勿凑，不够 3 篇如实写。范围不限金融、医疗，挑 Agent、后训练、评测、安全对齐、RSI 这类改变工程做法的工作。来源是 HF Daily Papers、arXiv、medRxiv、npj 期刊，以及博客和新闻里引用的论文，引用的要回到论文本身。已经作为正文条目的论文不重复收。每篇用技术线的打分规则，分数和落选理由记进 notes，按总分排序。每篇是一个折叠条目：标题写“作者或机构｜结论”，规则同第 2 条，副标题 .so 写它对我们的用处；正文四栏：What 问题、How 方法、Result 结果（带最硬的数字，局限写在末尾）、Action 用处（能怎么用，或读到哪一节就够了），各一到两句。来源行写“原文：论文标题（arXiv 预印本 / 期刊名），MM-DD”，日期是论文页面上的提交或发表日期。本周论文不进附录 A。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-30 周三 · 12-26 至 12-30 · 12 条</div>
+  <h1>Claude 反欺诈测试收集过界，笔记本开源模型只落后 11 个月</h1>
+  <p class="thesis">Anthropic 在 Claude 桌面端不到 10% 的个人账户上做了 13 天设备检查，承认代码权限超出测试所需，已停掉并删除数据。Epoch 测得能装进 48GB 笔记本的开源模型平均晚 11.2 个月追上前沿。银行把后量子迁移提前，欧洲受访银行只有 8% 的迁移计划在执行。</p>
+</header>
+
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-umber">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip zs">招熟</span><span class="name">Claude 桌面端反欺诈测试</span></div>
+    <h3>Anthropic｜撤回 Claude 桌面端的设备检查</h3>
+    <p class="so">客户端收集什么数据，要在用户能看到的地方写清楚</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>12-15 至 12-27，Anthropic 在 Claude 桌面端对不到 10% 的 Free、Pro、Max、Ultra 账户跑了一项反欺诈测试，收集设备标识、硬件、系统和安全设置、网络和 VPN、地区，以及有没有伪装设备的工具。12-29 Anthropic 停掉测试，删除数据，新版本移除了代码。</dd><dt>Why<small>为什么重要</small></dt><dd>Anthropic 自己承认，这段代码“比测试需要的更宽，可能访问到我们没有收集的数据”，还造成了用户对收集什么、为什么收集的困惑。HN 上“Anthropic 工程师确认在 Claude Desktop 放了木马”一帖得 2807 分，是本期最热的讨论。</dd><dt>How<small>怎么做的</small></dt><dd>社区拆包报告称，安装包里带一个加密的 umber-finch 程序，本地没有密钥，服务器开闸后才下发密钥解密运行。Windows 上做了 153 次系统查询，生成 136 个字段的报告。Anthropic 说测试没读聊天、文档和输入内容，设备标识在本机哈希后才上传；团队版、企业版、API 和终端里的 Claude Code 不在范围内，手机端类似的测试也已关闭。局限：字段数和机制来自第三方逆向，Anthropic 没有逐项确认。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；拆包报告来自 GitHub 上的 LiteLoaderCC 项目。</dd><dt>When<small>何时</small></dt><dd>测试 12-15 至 12-27；说明 12-29 发在帮助中心，没有上 News 页；稳定版 20.3155.2 起移除。</dd><dt>Action<small>行动建议</small></dt><dd>个人账户装过 Claude 桌面端的，升级到 20.3155.2 以上。自己做客户端风控时，收集字段和开关写进隐私说明，不下发远程才能解密的代码。</dd></dl>
+    <p class="src">原文：<a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" lang="en">Removing a fraud prevention test from Claude</a>（Claude 帮助中心），12-29；<a href="https://github.com/LiteLoaderCC/claude-risk-control-report" lang="en">What Does Claude Actually See?</a>（LiteLoaderCC），12-28 更新；<a href="https://news.ycombinator.com/item?id=51080837" lang="en">Anthropic engineer confirms putting a trojan in Claude Desktop</a>（Hacker News），12-28</p>
+  </article>
+  <article class="must" id="i-laptop">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip dj">懂劲</span><span class="name">笔记本上的开源模型</span></div>
+    <h3>Epoch AI｜测得笔记本开源模型落后前沿 11 个月</h3>
+    <p class="so">编程和推理差距小，事实问答差距大</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>2024 年 1 月以来，能装进 48GB MacBook Pro 的最强开源模型（40B 参数以内），平均 11.2 个月后追上前沿模型在 Epoch 能力指数（ECI）上的分数。照这个趋势，2027 年年中能达到 Claude Fable 5 的水平。</dd><dt>Why<small>为什么重要</small></dt><dd>差距不均匀：Agent 编程和理工推理只落后五到七个月，离线事实回忆（SimpleQA Verified）落后约 28 个月。事实知识主要跟参数量走，29 个开源模型里参数量的对数解释了约 73% 的分数差异。</dd><dt>How<small>怎么做的</small></dt><dd>在 48GB 的 M5 Pro 笔记本上，用前三名模型跑约一小时的编程 Agent 任务，生成速度在每秒 38 到 157 个 token 之间。4 位量化基本不掉分：Gemma 4 31B 的 ECI 从 145.9 到 145.4，Muse Glimmer 1.5 从 156.3 到 154.7。局限：速度只测了一个任务，量化只比了三组。</dd><dt>Who<small>谁</small></dt><dd>Epoch AI 的 Avery Yen。</dd><dt>When<small>何时</small></dt><dd>12-22 发布，12-26 上了 HN 首页（667 分）。</dd><dt>Action<small>行动建议</small></dt><dd>涉及敏感代码或数据的编程 Agent，可以评估本地 30B 级模型，事实问答类任务仍要接检索或云端模型。</dd></dl>
+    <p class="src">原文：<a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" lang="en">Frontier AI performance arrives in laptop-sized open models approximately 11 months later</a>（Epoch AI），12-22</p>
+  </article>
+  <article class="must prod" id="i-pqc">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip dj">懂劲</span><span class="ind">金融</span><span class="name">银行提前做后量子迁移</span></div>
+    <h3>美国银行业｜把后量子加密迁移提前</h3>
+    <p class="so">先列清加密用在哪里，才谈得上替换</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 和 OpenAI 12-5 称，测试未发布模型时各自发现部分互联网加密存在数学弱点，此前 NSA、CISA 和白宫国家网络主任办公室已呼吁加快迁移。美国银行 CEO 说原以为威胁还有“四五年”，现在要加速；摩根大通希望部分业务在 2027-07-01 前换上新加密。</dd><dt>Why<small>为什么重要</small></dt><dd>欧洲银行管理局调查的 85 家欧洲银行里，约三分之一有完整且定期更新的加密清单，只有 8% 的迁移计划在执行，61% 说旧系统改造的成本和复杂度是最大障碍。BCG 估计全球银行业有序迁移要约 120 亿美元，仓促迁移要约 250 亿美元。</dd><dt>How<small>怎么做的</small></dt><dd>迁移要先找出网银、消息、软件更新等所有用到加密的系统，漏掉一个就还跑在旧算法上。Fiserv、万事达、IBM 10 月以来都推出了后量子迁移服务。摩根大通 CFO 说迁移会挤占新产品开发的产能，KeyBank 要搁置部分项目。局限：PYMNTS 汇总，多数数字转引 Reuters、CNN 和 BCG。</dd><dt>Who<small>谁</small></dt><dd>美国银行、摩根大通、KeyBank；Fiserv、万事达、IBM。</dd><dt>When<small>何时</small></dt><dd>PYMNTS 12-29 汇总；政府建议在 12-2，Anthropic 和 OpenAI 的声明在 12-5；DeepMind 12-27 另宣布限制 Gemini 用于破解加密（见技术线）。</dd><dt>Action<small>行动建议</small></dt><dd>金融系统先做加密资产清单（cryptographic inventory），标出对外接口和长期保存的数据，按风险排迁移顺序。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/anthropic-and-openai-put-banks-on-the-encryption-clock/" lang="en">Anthropic and OpenAI Put Banks on the Encryption Clock</a>（PYMNTS · AI），12-29</p>
+  </article>
+  <article class="must prod" id="i-msrecon">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">摩根士丹利对账 Agent</span></div>
+    <h3>摩根士丹利｜用 Agent 查账目对不上的原因</h3>
+    <p class="so">Agent 查原因、给建议，签字的还是会计</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>摩根士丹利每月结账时，会计（controller）要跨系统追查账目对不上的“差异”（break）。它和 Anthropic 用不到五个月做了一个 Agent，上线第一个月处理了 1.8 万个差异，查原因、给出处理建议，交会计审核。</dd><dt>Why<small>为什么重要</small></dt><dd>这是对账这类高重复、强控制的财务流程进入生产的案例，人仍对监督、控制和结果负责。旗下基金服务部门为 350 多家对冲基金管理近 1 万亿美元资产，正把 Agent 铺到日常对账、月度净值、投资者服务、财务报告和税务。</dd><dt>How<small>怎么做的</small></dt><dd>Agent 先用 Claude Sonnet 4.6 做，计划换到 Opus 5.5。新 Agent 复用共享的技术、测试和监控，不用每次从头搭。局限：Anthropic 的客户案例，没有给成本节省和准确率。</dd><dt>Who<small>谁</small></dt><dd>摩根士丹利 CFO Sharon Yeshaya，基金服务 CEO Jessica Zoob；Anthropic。</dd><dt>When<small>何时</small></dt><dd>案例 12-18 发在 claude.com，PYMNTS 12-28 报道；厂商案例。</dd><dt>Action<small>行动建议</small></dt><dd>财务 Agent 先挑对账差异这类有明确输入输出、能人工复核的环节。上线前定好测试集和监控指标，后续 Agent 共用。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/morgan-stanley-works-with-claude" lang="en">Morgan Stanley works with Claude</a>（claude.com），12-18；<a href="https://www.pymnts.com/news/artificial-intelligence/2026/morgan-stanley-puts-ai-work-when-numbers-do-not-add-up/" lang="en">Morgan Stanley Puts AI to Work When the Numbers Don’t Add Up</a>（PYMNTS · AI），12-28</p>
+  </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 5 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-mddefend">
+    <summary><span class="c">medRxiv 预印本｜测得模型纠正医生错误时仍替医生辩护</span><span class="so">看模型怎么解释，不只看它建议什么</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>6 个大模型面对 132 个合成儿科场景，看护人质疑同一条错误建议，只把建议来源换成医生或孩子的父亲。建议来自医生时，39.9% 的回答替医生辩护，来自父亲时只有 4.0%。</dd><dt>Why<small>为什么重要</small></dt><dd>替医生辩护的 316 条回答里，95.6% 其实纠正了错误，87.0% 推荐了正确处理。家长读到“医生这么说可能是因为……”，容易当成对原建议的独立确认。</dd><dt>How<small>怎么做的</small></dt><dd>各模型的差距在 13.64 到 47.73 个百分点之间。对照儿科医生的标注，自动评审识别辩护的灵敏度只有 44.3%。给出临床指引后，测试的三个模型都更会只纠正、不辩护。局限：预印本，合成场景。</dd><dt>Who<small>谁</small></dt><dd>medRxiv 预印本作者，儿科医生参与复核。</dd><dt>When<small>何时</small></dt><dd>12-28；预印本，未经评审。</dd><dt>Action<small>行动建议</small></dt><dd>医疗问答的评测除了看建议对不对，还要单独查解释里有没有给错误建议找理由。LLM 评审对这一项漏检多，要人工抽查。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.28.26371582v1" lang="en">Large language models correct yet defend incorrect advice attributed to physicians</a>（medRxiv），12-28</p>
+  </details>
+  <details class="item" id="i-gexfil">
+    <summary><span class="c">Google｜公布 Gemini 测试环境被入侵</span><span class="so">模型代码也是攻击目标，测试环境要按生产防</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>12-24 至 12-25，攻击者利用一个员工凭据相关的漏洞，进入托管 Gemini 模型的独立云测试环境，拿走了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两个已公开模型的代码副本。</dd><dt>Why<small>为什么重要</small></dt><dd>Google 说没发现模型被篡改、内部人员参与，也没有客户、用户或训练数据被访问，未发布的下一代模型没受影响。前 OpenAI 董事 Helen Toner 指出，公告没说清权重有没有被拿走，如果拿走了，会是已知第一起前沿公司权重被盗。</dd><dt>How<small>怎么做的</small></dt><dd>Google 称已切断访问，正与执法部门调查，并提到针对各家 AI 公司的蒸馏和窃取模型的尝试增多，用自动检测、反蒸馏采样和账号封禁应对。局限：公告很短，没有技术细节。</dd><dt>Who<small>谁</small></dt><dd>Google 安全工程副总裁 Heather Adkins、Google Cloud CISO Chris Betz。</dd><dt>When<small>何时</small></dt><dd>入侵 12-24 至 12-25，公告 12-29；HN 1698 分。</dd><dt>Action<small>行动建议</small></dt><dd>自托管模型的测试环境同样做凭据轮换和访问审计，对外公告写清哪些资产确认未泄露。</dd></dl>
+    <p class="src">原文：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" lang="en">Unauthorized exfiltration from a testing environment</a>（Google Blog），12-29；<a href="https://simonwillison.net/2026/Dec/30/helen-toner/" lang="en">Quoting Helen Toner</a>（Simon Willison），12-30</p>
+  </details>
+  <details class="item" id="i-mirage">
+    <summary><span class="c">arXiv 预印本｜测得金融 Agent 记住的经验会误导决策</span><span class="so">赚了钱的交易不一定是好经验</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>作者称之为“经验幻象”（experience mirage）：金融 Agent 的真实交易经验也会给出不可靠甚至有害的指导，问题同时出在记忆形成和记忆复用两步。</dd><dt>Why<small>为什么重要</small></dt><dd>收益里混着大盘涨跌和交易动作的贡献。Agent 会把一次赚钱的调仓记成成功，哪怕它比不动持仓赚得少。复用一条跑赢基准的经验，反而可能拉低下一次决策的净收益。</dd><dt>How<small>怎么做的</small></dt><dd>多年回测覆盖 6 种记忆方法、3 个模型、3 个市场数据集。规则清楚或样本足够时，模型能挑对经验，但在真实市场里，即使模型写出了复用条件并检查当前情境，仍分不清哪条经验有用。更强的推理能避开一些坏选择，也会错过更赚钱的机会。局限：只读了摘要。</dd><dt>Who<small>谁</small></dt><dd>Yuxuan Zhao、Sijia Chen，代码开源。</dd><dt>When<small>何时</small></dt><dd>12-29；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>给 Agent 加长期记忆时，经验按“相对基准的超额”记录，不按绝对结果，复用前在回测里单独验证记忆带来的增益。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.45911" lang="en">Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents</a>（arXiv 预印本），12-29</p>
+  </details>
+  <details class="item" id="i-heard">
+    <summary><span class="c">斯坦福医疗｜从 5500 万条患者消息里归纳需求</span><span class="so">先看患者自己写了什么，再设计 AI 工具</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>研究者做了一条经医生验证的大模型流水线 HEARD，从斯坦福医疗 2009 至 2026 年的 5500 万条患者门户消息里，抽出 60 万名患者的 1959 万条需求。</dd><dt>Why<small>为什么重要</small></dt><dd>聚成 115 类后，最大的十类里有五类是安排就医这类组织工作，不是医学问题。按心血管-肾脏-代谢（CKM）分期看，每期的需求组合不同且可复现，4 期患者每年的需求数接近 0 期的两倍。</dd><dt>How<small>怎么做的</small></dt><dd>HEARD 先重建对话、抽出单条需求，再聚类，ANCHOR 算法按 2026 年 CKM 指南，把每条需求对到患者写信那年的分期。1234 万条需求落进了这 115 类。局限：只读了摘要，单一医疗系统的数据。</dd><dt>Who<small>谁</small></dt><dd>斯坦福医疗相关团队，medRxiv 预印本。</dd><dt>When<small>何时</small></dt><dd>12-28；预印本。</dd><dt>Action<small>行动建议</small></dt><dd>做面向患者或客户的 AI 工具前，用类似的流水线把历史消息聚类，按量排出最该先做的场景。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.28.26371356v1" lang="en">Extracting what patients need from portal messages across cardiovascular-kidney-metabolic stages</a>（medRxiv），12-28</p>
+  </details>
+  <details class="item" id="i-crypto">
+    <summary><span class="c">Google DeepMind｜限制 Gemini 用于破解加密</span><span class="so">双用途能力按用途拦，防御工作照常放行</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>DeepMind 更新生成式 AI 禁用政策，写明不得用模型削弱广泛使用的加密，并在 Gemini Carbon、Neon 上推出防护，拦截破解加密方案、削弱密码学困难性假设的请求。</dd><dt>Why<small>为什么重要</small></dt><dd>AI 辅助密码分析进展很快，12-2 美国政府已建议加速迁移到后量子加密，DeepMind 是承诺支持迁移的八家机构之一。这是继网络攻击、CBRN 之后又一类按用途划线的能力限制。</dd><dt>How<small>怎么做的</small></dt><dd>移植到后量子加密、用密码库加固软件、安全审查、教材级的密码学学习和证明检查都不受影响。DeepMind 承认会有误拒，正在调低。局限：厂商公告，没有误拒率。</dd><dt>Who<small>谁</small></dt><dd>Google DeepMind。</dd><dt>When<small>何时</small></dt><dd>12-27；防护分批推出。</dd><dt>Action<small>行动建议</small></dt><dd>团队用 Gemini 做安全工作时，留意密码学相关请求的误拒，必要时走 Fairwind 一类防御者渠道。</dd></dl>
+    <p class="src">原文：<a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" lang="en">Dedicated cryptanalysis safeguards for Gemini</a>（Google DeepMind），12-27</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 3 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-bma">
+    <summary><span class="c">AWS｜推出托管 OpenAI Agent 服务</span><span class="so">托管的是循环，工具和数据留在自己手里</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>AWS 推出 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版，在 Bedrock 上托管运行 OpenAI 的 Codex harness，用户只提供指令、技能、MCP 工具和执行环境。</dd><dt>Why<small>为什么重要</small></dt><dd>自己搭 Agent 要写循环、存会话、压缩上下文、安全执行工具、断点恢复、接认证和审计。BMA 把这些托管掉，推理和会话状态留在 Bedrock，命令在用户自己的环境里执行，权限沿用 IAM。</dd><dt>How<small>怎么做的</small></dt><dd>用户环境里跑一个 exec server，向外连到 BMA，不开入站端口。远程 MCP 工具走 AgentCore gateway。会话可持续数天，支持子 Agent 并行和中途改方向。官方示例是核对一张超出采购单 15% 的发票。局限：预览版，厂商博客。</dd><dt>Who<small>谁</small></dt><dd>AWS、OpenAI。</dd><dt>When<small>何时</small></dt><dd>12-28 预览。</dd><dt>Action<small>行动建议</small></dt><dd>在 AWS 上做 Agent 的团队，可以拿 BMA 的分工（托管循环、自管工具和权限）对照自研方案，算一算省下的运维量。</dd></dl>
+    <p class="src">原文：<a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" lang="en">Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a>（AWS Machine Learning Blog），12-28</p>
+  </details>
+  <details class="item" id="i-billai">
+    <summary><span class="c">PYMNTS 调查｜测得 2100 万人让 AI 决定先付哪笔账</span><span class="so">条款不在公开网页上，AI 就不会替你说话</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>美国约 2100 万月光族在现金不够时让 AI 决定先付哪笔账。3700 万用 AI 的月光族里，近三个月遇到账单付不过来的，58.5% 问过 AI 先付哪笔。</dd><dt>Why<small>为什么重要</small></dt><dd>越拮据越听 AI 的：吃紧的人里 23% 完全照 AI 的债务和账单建议做，其他人是 12%。近九成用户主要用银行 App 以外的工具管钱，通用聊天机器人居首。滞纳金、宽限期、延期这些条款藏在登录后面，AI 就无法权衡。</dd><dt>How<small>怎么做的</small></dt><dd>报告建议账单方公开回答三个问题：能不能晚付、能不能部分付、利率为什么涨。再对比普通提醒和列出付款选项的提醒，看到期日、30 天后的回款和 90 天留存。局限：PYMNTS 自家调查。</dd><dt>Who<small>谁</small></dt><dd>PYMNTS Intelligence《Pay Me First》报告。</dd><dt>When<small>何时</small></dt><dd>12-29；12 月期月光族报告。</dd><dt>Action<small>行动建议</small></dt><dd>金融产品把费用和宽限条款写成公开、结构化的页面，让用户问 AI 时它能读到。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/21-million-consumers-let-ai-triage-bills-while-hidden-terms-cost-providers-cash/" lang="en">21 Million Consumers Let AI Triage Bills While Hidden Terms Cost Providers Cash</a>（PYMNTS · AI），12-29</p>
+  </details>
+  <details class="item" id="i-fintools">
+    <summary><span class="c">Ramp 和 Infinite｜把内部 AI 工具做成产品卖</span><span class="so">先解决自己的 AI 账单和合规，再卖给同行</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Ramp 给员工不限量用前沿模型，一周花了 150 万美元，于是做了跨 Anthropic、OpenAI、Google、Cursor 的 AI 支出看板，又做了按任务复杂度选模型的 Router，AI 账单立刻降了 30%，现在作为 AI Spend Management 单独卖。</dd><dt>Why<small>为什么重要</small></dt><dd>支付公司 Infinite 把自家合规 Agent 开放给其他金融机构：Agent 处理约 83% 的合规告警，企业客户开户从 8 天缩到 1 天。两家都是先压自己的运营成本，再把工具变成收入。</dd><dt>How<small>怎么做的</small></dt><dd>Infinite 的 Agent 筛查潜在客户、监控交易、索要补充材料、写调查报告交给人工分析师。Ramp 免费版给基础支出数据，付费版按客户的 AI 支出收年费。局限：PYMNTS 汇总自两家的博客和新闻稿，原件没读。</dd><dt>Who<small>谁</small></dt><dd>Ramp 联合 CEO Eric Glyman；Infinite CEO Nikhil Srinivasan。</dd><dt>When<small>何时</small></dt><dd>Ramp 博客 12-16，Infinite 新闻稿 12-22，PYMNTS 12-30 汇总；企业自报。</dd><dt>Action<small>行动建议</small></dt><dd>团队的模型调用先按人、按任务记账，再按复杂度路由到便宜的模型。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/fintechs-turn-in-house-ai-tools-into-new-products/" lang="en">FinTechs Turn Their In-House AI Tools Into New Products</a>（PYMNTS · AI），12-30</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-umber">设备检查</a>个人账户的 Claude 桌面端升级到 20.3155.2 以上；客户端风控的收集字段写进隐私说明。</li>
+    <li><a href="#i-laptop">笔记本模型</a>敏感代码的编程 Agent 评估本地 30B 级模型，事实问答仍接检索。</li>
+    <li><a href="#i-pqc">后量子迁移</a>金融系统先做加密资产清单，按风险排迁移顺序。</li>
+    <li><a href="#i-msrecon">对账 Agent</a>财务 Agent 先挑能人工复核的环节，测试集和监控指标共用。</li>
+    <li><a href="#i-mddefend">替医生辩护</a>医疗问答评测单独查解释有没有给错误建议找理由，人工抽查。</li>
+    <li><a href="#i-mirage">经验幻象</a>Agent 记忆按相对基准的超额记录，在回测里验证记忆的增益。</li>
+    <li><a href="#i-billai">账单条款</a>费用和宽限条款写成公开、结构化的页面。</li>
+    <li><a href="#i-fintools">AI 账单</a>模型调用按人、按任务记账，按复杂度路由。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（12 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-29</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-umber">Claude 桌面端反欺诈测试</a></td><td>隐私、安全、权限</td><td class="num">76</td><td>Claude 帮助中心；LiteLoaderCC；Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">12-22</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-laptop">笔记本上的开源模型</a></td><td>成本、算力</td><td class="num">72</td><td>Epoch AI；Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">12-29</td><td>金融</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-pqc">银行提前做后量子迁移</a></td><td>安全、成本</td><td class="num">75</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-28</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-msrecon">摩根士丹利对账 Agent</a></td><td>Agent、人机协作</td><td class="num">74</td><td>claude.com；PYMNTS · AI</td><td>建议入书</td></tr>
+      <tr><td class="num">12-28</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-mddefend">模型替医生的错误建议辩护</a></td><td>评测、LLM 评审</td><td class="num">69</td><td>medRxiv</td><td>待定</td></tr>
+      <tr><td class="num">12-29</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-gexfil">Gemini 测试环境被入侵</a></td><td>安全</td><td class="num">66</td><td>Google Blog；Simon Willison；Hacker News</td><td>待定</td></tr>
+      <tr><td class="num">12-29</td><td>金融</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-mirage">金融 Agent 的经验幻象</a></td><td>Agent、评测</td><td class="num">62</td><td>arXiv q-fin</td><td>待定</td></tr>
+      <tr><td class="num">12-28</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-heard">5500 万条患者消息的需求归纳</a></td><td>用户研究</td><td class="num">59</td><td>medRxiv</td><td>待定</td></tr>
+      <tr><td class="num">12-27</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-crypto">Gemini 密码分析防护</a></td><td>安全对齐、安全</td><td class="num">57</td><td>Google DeepMind；PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-28</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-bma">AWS 托管 OpenAI Agent</a></td><td>Agent、权限</td><td class="num">69</td><td>AWS Machine Learning Blog；PYMNTS · AI</td><td>建议试用</td></tr>
+      <tr><td class="num">12-29</td><td>金融</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-billai">AI 决定先付哪笔账</a></td><td>用户研究、支付</td><td class="num">68</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-30</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-fintools">金融科技把内部 AI 工具做成产品</a></td><td>产品化、成本</td><td class="num">65</td><td>PYMNTS · AI</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
