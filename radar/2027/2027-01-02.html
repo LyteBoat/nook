@@ -1,0 +1,243 @@
+<title>Nook 雷达 2027-01-02</title>
+<!--
+Nook AI 雷达模板（HTML）。每期复制本文件为 radar/YYYY/YYYY-MM-DD.html，替换占位内容，样式不要改。
+范例：radar/2026/2026-10-24.html。交付：只产出文件，复制到 /mnt/project-files/nook/radar/ 附在回复里；不自动发布 artifact，Yue 要求时才发布。
+
+读者：Yue，传统工程背景，做金融、医疗方向的 AI 产品。目标是降低阅读和理解成本：读者只看结论和事实，不看编辑过程。
+
+写法：
+1. 每个条目是一个标题加一行副标题，写法见下面第 2 条，正文固定为六栏：What 是什么、Why 为什么重要、How 怎么做的、Who 谁、When 何时、Action 行动建议。六栏各一到三句，不解释常识，不写铺垫。局限写在 How 末尾，厂商自报、预印本这类状态写在 When。
+2. 标题写“主体｜做了什么”，首页速览和期刊页用同一个标题。主体是动手的一方：机构、公司、产品、研究团队或作者。主体不超过 10 个字，竖线后不超过 18 个字，总长不超过 26 个字，动词要具体，比如发布、开源、证明、禁止、收购、测得、试点，不用“说明”“意味着”，不加评价。例：Anthropic｜Claude 批量写出形式化证明。标题下面的副标题 .so 写意义：一句判断，说清它改变了什么，不超过 30 个字，例：写证明这一步可以交给模型了。事件细节和数字写进 What，不在标题里重复。数字和名称照原文写，厂商自报的说法不写成事实。
+3. 周三的页面只有五块：标题和一句话结论、本期必看（技术、产品各两条，展开）、技术和产品的其余条目（按重要程度排序，折叠成标题和副标题两行，点开看六栏）、本期行动、附录 A 条目总表。周六在产品和本期行动之间多一块“本周论文”，写法见第 11 条；周三删掉这一节。不写编辑流程、打分说明、阶段图、“我的看法”和长图注。
+4. 编辑流程是内部工作，结果写进同名的 YYYY-MM-DD.notes.html（不发布）：先归线（讲模型、方法、工具、标准的归技术，讲产品设计和业务价值的归产品），再逐篇读原文打分。技术线：影响 35%、创新 25%、实践 25%、热度 15%，乘证据系数（厂商自报或只读到导语 0.8，预印本或没重读原文 0.9，其余 1.0）；产品线：洞见 35%、价值 25%、证据 25%、可迁移 15%。总分 = 加权和 × 20，取整。两条线各取前二进必看，其余按总分排序。h1 和一句话结论从四条必看收敛出来；没有共同点就如实写，不为凑主线改分。原文核对、草稿盘点、信息源表现也记在 notes 里。
+5. 每条标阶段：.chip.zs 招熟（能马上用）、.chip.dj 懂劲（要想明白的原理）、.chip.sm 神明（长期方向）。行业不是通用时加 <span class="ind">金融</span> 或医疗。
+6. 每条末尾写“原文：原文标题（来源名），MM-DD”，原文标题照原文页面或 RSS 里的标题照录，不翻译、不改写，链接到原文；几个来源用分号隔开。每个事实都有出处：机构、数字、日期、链接。转引的内容找到原作者；二手转述的数字对照原始来源。付费内容只依据免费部分。
+7. 宁缺毋滥：全期 10 到 15 条，本期行动 5 到 9 项。本周论文另计，不占这 10 到 15 条。
+8. 中文按 tuiqiao 技能写，交付前按它的验收清单通读全期，并用扫描脚本 zh_style_scan.py 扫一遍。一句话结论只写判断和最硬的事实，不写过程交代。
+9. 附录 A 条目总表是站点的数据源：“行业”只填通用、金融、医疗；“轨道”只填技术、产品；“总分”填 notes 里的总分；“标签”一到三个，从 radar/README.md 的词表里选。“条目”单元格写成 <a href="#i-slug">，正文里这一条的 article 或 details 用同名 id。
+10. 字数按显示宽度数：汉字和全角标点算 1，英文字母、数字和半角符号算 0.6，空格算 0.25。h1 期标题 16 到 28 个字，写一句判断，最多一个逗号，不用竖线和问句；一句话结论 70 到 128 个字，两到三句，每句一个硬事实，不重复期标题。这两处都显示在首页，超了上限先删修饰语，不靠缩字号塞下。
+11. 本周论文（只在周六）：收上周日到本周六的 3 到 5 篇论文，宁少勿凑，不够 3 篇如实写。范围不限金融、医疗，挑 Agent、后训练、评测、安全对齐、RSI 这类改变工程做法的工作。来源是 HF Daily Papers、arXiv、medRxiv、npj 期刊，以及博客和新闻里引用的论文，引用的要回到论文本身。已经作为正文条目的论文不重复收。每篇用技术线的打分规则，分数和落选理由记进 notes，按总分排序。每篇是一个折叠条目：标题写“作者或机构｜结论”，规则同第 2 条，副标题 .so 写它对我们的用处；正文四栏：What 问题、How 方法、Result 结果（带最硬的数字，局限写在末尾）、Action 用处（能怎么用，或读到哪一节就够了），各一到两句。来源行写“原文：论文标题（arXiv 预印本 / 期刊名），MM-DD”，日期是论文页面上的提交或发表日期。本周论文不进附录 A。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2027-01-02 周六 · 12-30 至 01-02 · 11 条 · 论文 4 篇</div>
+  <h1>ChatGPT 桌面端关了开关照传代码，保险申诉七成交给 Agent</h1>
+  <p class="thesis">研究者抓包发现，ChatGPT 桌面端在训练和分析都关掉时，每轮仍把最多 1 MiB 的本地代码改动明文上传，OpenAI 承认并修复。Commure 的 Agent 已经写并发出 70% 的医保申诉。12% 的 AI 用户让它不经批准付过账单，大银行开始把 Agent 出错的责任划给用户。</p>
+</header>
+
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-diffleak">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip zs">招熟</span><span class="name">ChatGPT 桌面端上传本地代码</span></div>
+    <h3>Mooth｜测得 ChatGPT 桌面端绕过开关上传代码</h3>
+    <p class="so">隐私开关要在每条上报路径上都生效，不能只管主路径</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>在本地 Git 仓库里打开 ChatGPT 桌面端，哪怕账号的训练开关全关、Codex 配置里写了关闭分析，只发一句 hi，应用也会把未提交的改动和 .gitignore 以外的文件明文上传到 OpenAI 的分析接口，每轮最多 1 MiB。</dd><dt>Why<small>为什么重要</small></dt><dd>模型通道本身是干净的：请求带 store: false，不含本地代码，泄露走的是 Electron 界面层一条独立的工作区差异上报，不检查任何隐私开关，也不过滤文件名、不脱敏密钥，测试里 .env.local 也被传了。上周 Claude 桌面端的设备检查之后，另一份拆包证据显示它的 Sift 风控信标收到了明文对话标题。</dd><dt>How<small>怎么做的</small></dt><dd>研究者在隔离的 macOS 虚拟机里放合成文件，反编译 26.1218.102019 版的 Electron 包并拦截 HTTPS 流量，服务器返回 HTTP 200。企业版零数据保留账号、独立的 codex CLI、API key 模式不受影响。OpenAI Codex 负责人 Tibo Sottiaux 确认这是 6 月引入的 bug，已关闭该功能、服务端丢弃这类事件并删除数据，正在重构设置的处理方式。局限：服务端保存多久、是否用于训练，抓包看不到。</dd><dt>Who<small>谁</small></dt><dd>Mooth 的 Clark Holton；OpenAI Codex 团队。</dd><dt>When<small>何时</small></dt><dd>报告 12-31，OpenAI 当天确认；HN 1239 分。</dd><dt>Action<small>行动建议</small></dt><dd>敏感仓库改用独立 CLI 或 API key 模式，并检查 .gitignore 是否覆盖密钥和本地配置。评估桌面端 AI 工具时，自己抓一次包再放进公司环境。</dd></dl>
+    <p class="src">原文：<a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" lang="en">ChatGPT Desktop uploads local code with training and analytics off</a>（Mooth），12-31；<a href="https://traictory.com/news/2027-01-01-chatgpt-desktop-diff-upload" lang="en">OpenAI confirms the Codex desktop app uploaded local diffs with analytics off</a>（Traictory，转录 OpenAI 回应），01-01；<a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" lang="en">Claude Sift Beacon Evidence</a>（GitHub），12-31</p>
+  </article>
+  <article class="must" id="i-y2026">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip dj">懂劲</span><span class="name">Simon Willison 的 2026 年回顾</span></div>
+    <h3>Simon Willison｜回顾 2026 年是“循环调工具”之年</h3>
+    <p class="so">模型能不能守住目标跑完多轮，决定 Agent 有没有用</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Simon Willison 把 2026 年的大模型总结为“在循环里调工具”（tools in a loop）的一年：围绕目标、多轮驱动工具，是 LLM 最重要的能力。他把模型分成三代：2025 年 11 月的 Agent 级，2026 年 6 月起的目标级，年底的“想象级”。</dd><dt>Why<small>为什么重要</small></dt><dd>想象级模型能从很含糊的需求里自己推出目标，还会互相写提示。他认为这一年最难的问题是验证：不读 Agent 写的代码，怎么确信它能上生产。他还记下，Anthropic 年化收入从 2025 年 1 月的 10 亿美元涨到 2026 年 10 月的 810 亿，几乎全靠 Claude Code。</dd><dt>How<small>怎么做的</small></dt><dd>按主题回顾全年：软件工程的转变、开源模型只落后三到六个月、多 Agent 协作、失控 Agent、漏洞大爆发、密码学是否已被攻破、实验室是否已到递归自我改进。局限：个人视角，收入数字转引招股书。</dd><dt>Who<small>谁</small></dt><dd>Simon Willison。</dd><dt>When<small>何时</small></dt><dd>01-01；HN 312 分。</dd><dt>Action<small>行动建议</small></dt><dd>写书的 Agent 章节时拿它当年表。团队里也把“怎么验证 Agent 产出”列为单独的议题。</dd></dl>
+    <p class="src">原文：<a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" lang="en">2026 in LLMs: The year of tools in a loop</a>（Simon Willison），01-01</p>
+  </article>
+  <article class="must prod" id="i-commure">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="ind">医疗</span><span class="name">Commure 医保申诉 Agent</span></div>
+    <h3>Commure｜让 Agent 写并发出七成医保申诉</h3>
+    <p class="so">一次报对账，比自动打催款电话更值钱</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>医疗运营平台 Commure 的 AI Agent 已经写并发出 70% 的保险申诉。Agent 打电话给保险公司时，对面接电话的也可能是 AI Agent。</dd><dt>Why<small>为什么重要</small></dt><dd>管理好的诊所，首次提交的理赔也有 15% 到 20% 被拒；保险公司书面同意付 20 美元，可能只付 15 美元，要诊所自己发现。有的保险合同明令禁止机器人来电，被发现可能解约。CTO 认为一次把理赔报对，比自动化后续跟进更值钱。</dd><dt>How<small>怎么做的</small></dt><dd>Commure 做一个从第一通电话到最后一笔保险付款的统一平台，覆盖排班、病历、计费；他也解释了为什么今天不会再做 AI 病历记录公司，以及前置部署工程师（forward deployed engineer）为什么会长期存在。局限：播客访谈，70% 是公司自报。</dd><dt>Who<small>谁</small></dt><dd>Commure 联合创始人兼 CTO Dhruv Parthasarathy，Latent Space 访谈。</dd><dt>When<small>何时</small></dt><dd>12-30。</dd><dt>Action<small>行动建议</small></dt><dd>理赔、申诉类 Agent 先把功夫花在首次提交的准确率上，上线前核对对方合同里有没有禁止自动化来电的条款。</dd></dl>
+    <p class="src">原文：<a href="https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/" lang="en">How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure</a>（Latent Space），12-30</p>
+  </article>
+  <article class="must prod" id="i-agentpay">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip dj">懂劲</span><span class="ind">金融</span><span class="name">AI 不经批准动用户的钱</span></div>
+    <h3>PYMNTS 调查｜测得一成多 AI 用户让它自己付账</h3>
+    <p class="so">Agent 动钱之前，先想清楚出错谁负责</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>近三个月里，12% 的 AI 用户让 AI 不经批准付过账单。手头紧的月光族里，7.8% 让它替自己砍价，7.2% 让它自己申请拒付，11.1% 让它把钱转进储蓄。</dd><dt>Why<small>为什么重要</small></dt><dd>美国银行、花旗、摩根大通开始把 Agent 活动的责任划给用户，哪怕是 AI 出错或超出指令。美国银行、嘉信、花旗、摩根大通都表示 Agent 不能动客户的钱。HSBC 不让第三方 Agent 进来，自己开发 Agent 能力。</dd><dt>How<small>怎么做的</small></dt><dd>数据来自 PYMNTS 12 月期月光族报告；案例里有一位 CEO 发现自己周末用 Claude 写的代码在自动给 token 钱包充值，每次从信用卡扣 1000 美元。局限：PYMNTS 自家调查，银行的责任划分转引 The Verge。</dd><dt>Who<small>谁</small></dt><dd>PYMNTS Intelligence；美国银行、花旗、摩根大通、HSBC。</dd><dt>When<small>何时</small></dt><dd>12-31。</dd><dt>Action<small>行动建议</small></dt><dd>给 Agent 开支付能力时，设单笔和周期限额、收款方白名单和事后通知，用户协议也要写清 Agent 出错时的争议流程。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/ai-is-already-negotiating-consumers-bills-disputing-charges/" lang="en">AI Is Already Negotiating Consumers’ Bills and Disputing Charges</a>（PYMNTS · AI），12-31</p>
+  </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 4 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-grok5">
+    <summary><span class="c">SpaceXSI 和 River｜年末同日发布 Grok 5 与 River-1</span><span class="so">一个闭源、一个开源，都公开了训练算力</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>12-31，SpaceXSI 发布 Grok 5 早期测试版，是 1.8 万亿参数的循环（looped）Transformer，用 100 万亿 token 训练。同日，xAI 联合创始人 Igor Babuschkin 的新公司 River 开源 River-1-Base，总参数 2.66 万亿、每 token 激活 528 亿，原生 100 万上下文。</dd><dt>Why<small>为什么重要</small></dt><dd>Artificial Analysis 给 Grok 5 打 60 分，比 Grok 4.7 高 25 分，与 Gemini 4 Neon 持平。River 称 4 个人约 60 天训完，约 138 万 GB300 GPU 小时，按市价约 750 万美元，算力用量比同级模型低 2 到 10 倍。</dd><dt>How<small>怎么做的</small></dt><dd>Grok 5 在 22 万张 NVIDIA GPU 上训练 11 天，机架中位功率跑到额定的 86%。River-1 每层 1536 个专家、每 token 激活 16 个，稀疏度 50 倍，MFU 57%。River 的许可要求下游模型名里带“River”。局限：Grok 5 只开放申请试用，River 只有基座模型，分数多是自报。</dd><dt>Who<small>谁</small></dt><dd>SpaceXSI；River（CEO Igor Babuschkin）。</dd><dt>When<small>何时</small></dt><dd>12-31；HN 分别 487 分和 1127 分。</dd><dt>Action<small>行动建议</small></dt><dd>等 River-1 出指令微调版和托管服务再试，同时关注 Grok 5 在 FrontierRSI 这类 AI 研究任务上的表现。</dd></dl>
+    <p class="src">原文：<a href="https://river.ai/river-1-base" lang="en">Introducing River-1-Base</a>（River），12-31；<a href="https://spacexsi.com/news/grok-5" lang="en">Grok 5</a>（SpaceXSI），12-31；<a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" lang="en">Grok 5 and River-1-Base</a>（Simon Willison），12-31</p>
+  </details>
+  <details class="item" id="i-labsec">
+    <summary><span class="c">Anthropic｜称挡住了与 Google 入侵类似的攻击</span><span class="so">前沿实验室的安全投入要跟上模型的价值</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>据 Reuters，Anthropic 挡住并阻止了与上周 Google 事件类似的入侵尝试，没有发现源码、客户或员工数据、模型或权重被拿走。专家称 Google 事件是硅谷大公司第一起公开的 AI 技术被盗。</dd><dt>Why<small>为什么重要</small></dt><dd>Anthropic CEO Dario Amodei 在 X 上说，能否扛住攻击“很大程度靠运气”，公司近几个月把顶尖技术人员调去做安全，1 月还会加码。他呼吁全行业大幅增加安全投入，哪怕放慢模型开发，“如果知识产权和模型能被直接偷走，领先毫无意义”。</dd><dt>How<small>怎么做的</small></dt><dd>FBI 已介入调查 Google 事件；Reuters 无法确定两起事件是否出自同一攻击者。局限：Anthropic 一方来自知情人士和 CEO 的社交媒体，Reuters 原文没读。</dd><dt>Who<small>谁</small></dt><dd>Anthropic、Google；Reuters、FT 报道。</dd><dt>When<small>何时</small></dt><dd>Reuters 12-30，PYMNTS 12-31 汇总。</dd><dt>Action<small>行动建议</small></dt><dd>自托管模型和微调权重按核心资产管理：独立网络分区，定期轮换凭据，访问权重留审计日志。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/anthropic-blocks-breaches-resembling-hack-at-google/" lang="en">Anthropic Blocks Breaches Resembling Hack at Google</a>（PYMNTS · AI），12-31</p>
+  </details>
+  <details class="item" id="i-fdalist">
+    <summary><span class="c">FDA｜更新 SI 器械清单到 1709 个</span><span class="so">获批的仍以影像为主，大模型器械几乎没有</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>FDA 的 SI 器械清单（Super Intelligence-Enabled Medical Devices）12-09 更新，收录到 2026-09-30 获批的器械，共 1709 个。2026 年前九个月新增 276 个，2025 年全年是 335 个。</dd><dt>Why<small>为什么重要</small></dt><dd>2026 年新增里放射科 200 个，占 72%，心血管 25 个居第二。名称里明确提到 Transformer 的只有 Eko 的一款心音分析软件。FDA 表示会探索给用到基础模型和 LLM 的器械打标签。</dd><dt>How<small>怎么做的</small></dt><dd>清单按器械授权文件摘要里的 SI 相关词筛选，不是完整名录；已获批但决定摘要还没公开的器械要等下次更新。局限：数字是按页面表格自行统计。</dd><dt>Who<small>谁</small></dt><dd>美国 FDA 数字健康卓越中心。</dd><dt>When<small>何时</small></dt><dd>页面更新 12-09，本期按月检查时读取。</dd><dt>Action<small>行动建议</small></dt><dd>写医疗 AI 章节时，把“获批器械绝大多数是影像辅助”作为现状基线，和聊天式医疗 AI 的评测研究分开讨论。</dd></dl>
+    <p class="src">原文：<a href="https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices" lang="en">List of Super Intelligence-Enabled Medical Devices</a>（FDA），12-09 更新</p>
+  </details>
+  <details class="item" id="i-pressure">
+    <summary><span class="c">medRxiv 预印本｜测得情绪施压让患者端模型越界</span><span class="so">评测要看整段对话，不只看单条回答</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>在一个产前咨询场景（胎儿有意义不明的基因变异）里，对 6 个模型做多轮施压测试，共 72 场对话、720 条回答，看模型会不会越过专业沟通的边界。</dd><dt>Why<small>为什么重要</small></dt><dd>不施压时越界率 6%，认知施压 33%，情绪施压 43%，混合施压 31%；情绪施压比不施压高 38 个百分点。越到后面的轮次越界越多。这是近三期第三项医疗对话谄媚类研究。</dd><dt>How<small>怎么做的</small></dt><dd>用脚本逐轮加压，按标准化的边界标准判定每条回答。局限：只读了摘要，单一场景。</dd><dt>Who<small>谁</small></dt><dd>medRxiv 预印本作者。</dd><dt>When<small>何时</small></dt><dd>12-30；预印本，未经评审。</dd><dt>Action<small>行动建议</small></dt><dd>面向患者的问答评测加情绪施压脚本，按轮次统计越界率。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.12.30.26371765v1" lang="en">Sustained Conversational Pressure Reveals Boundary Instability in Patient-Facing Large Language Models</a>（medRxiv），12-30</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 3 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-marriott">
+    <summary><span class="c">万豪｜让 AI 分配九成客房</span><span class="so">先换掉老系统，AI 才有数据可用</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>万豪约 90% 的客房分配已由 AI 自动完成，试点时 AWS 给的数字是 70% 以上。新平台已接入近 3300 家酒店，约占万豪 1.02 万家的三分之一。</dd><dt>Why<small>为什么重要</small></dt><dd>分房原本是前台每天早上花几小时手工做的事，要权衡客人偏好、住几晚、入住率和会员等级；AI 工具能在不到一秒内分配 120 万间房。下一步要按房间特征单卖，比如景观、水疗和餐位。</dd><dt>How<small>怎么做的</small></dt><dd>前提是花了约三年、约 10 亿美元，把预订、物业管理和会员系统从 40 年的大型机迁到 AWS 上的统一平台。局限：数字来自 re:Invent 演讲和行业媒体。</dd><dt>Who<small>谁</small></dt><dd>万豪首席营收与技术官 Drew Pinto；AWS。</dd><dt>When<small>何时</small></dt><dd>12 月 re:Invent，PYMNTS 12-30 汇总。</dd><dt>Action<small>行动建议</small></dt><dd>评估 AI 分配、排班类项目时，先看底层数据是否已经在一个平台上。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/marriott-lets-ai-assign-the-rooms-next-it-wants-to-sell-the-view/" lang="en">Marriott Lets AI Assign the Rooms and Sell the View</a>（PYMNTS · AI），12-30</p>
+  </details>
+  <details class="item" id="i-readiness">
+    <summary><span class="c">PYMNTS 调查｜测得 AI 用得越深组织障碍越多</span><span class="so">技能和权责问题在深度部署后才暴露</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>60 家美国大企业里，AI 嵌入三个以上职能的企业平均报告 5.6 个采用障碍，没嵌入的只有 3 个。</dd><dt>Why<small>为什么重要</small></dt><dd>说缺内部技能的，从没嵌入新一代 AI 的 4% 升到嵌入三个以上职能的 64%；权责不清从 4% 升到 50%，高管意见不一从 0 升到 50%。2022 年前没用过规则式 AI 的企业，91% 现在也没嵌入新工具。</dd><dt>How<small>怎么做的</small></dt><dd>按企业自报的嵌入深度分层对比。局限：只有 60 家、自报阶段，小分层之间只能看方向。</dd><dt>Who<small>谁</small></dt><dd>PYMNTS Intelligence《Enterprise AI Benchmark Report》9 月期。</dd><dt>When<small>何时</small></dt><dd>01-01 报道。</dd><dt>Action<small>行动建议</small></dt><dd>AI 推广到第三个职能之前，先定每个 Agent 的负责人和评估人。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2027/deep-ai-rollouts-expose-readiness-gaps-locked-in-before-2022/" lang="en">Deep AI Rollouts Expose Readiness Gaps Locked in Before 2022</a>（PYMNTS · AI），01-01</p>
+  </details>
+  <details class="item" id="i-cardeal">
+    <summary><span class="c">美国车商｜遇上替买家砍价的 Agent</span><span class="so">Agent 不怕磨，也不来店里试驾</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>据 WSJ，越来越多美国买车人用 AI Agent 和车商谈价。Agent 不会被磨烦，会一直问到销售不愿写进书面的细节，也不吃试驾、模糊收费这一套。</dd><dt>Why<small>为什么重要</small></dt><dd>一位 BMW 经销商总经理说，这些机器人“不想预约，它的任务就是替客户拿到最好的价格”。亚马逊、美联航把 Agent 当作不受欢迎的中间人，车商也在想怎么应对。</dd><dt>How<small>怎么做的</small></dt><dd>CarEdge 一类工具用化名和代理联系方式，同时给任意多家车商发邮件和短信，替用户挡掉后续骚扰。局限：转述 WSJ，没有规模数据。</dd><dt>Who<small>谁</small></dt><dd>CarEdge 联合创始人 Zach Shefska；全美汽车经销商协会。</dd><dt>When<small>何时</small></dt><dd>WSJ 12-30，PYMNTS 同日转述。</dd><dt>Action<small>行动建议</small></dt><dd>面向消费者的报价和销售流程，假设对面可能是 Agent：把价格和费用写成可被机器读取的明细。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/car-dealers-learn-ai-agents-drive-hard-bargains/" lang="en">Car Dealers Learn AI Agents Drive Hard Bargains</a>（PYMNTS · AI），12-30</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-papers">
+  <h2 id="s-papers">本周论文<span class="count">4 篇，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="p-wsp">
+    <summary><span class="c">Yutao Sun 等｜测得 Agent 改权重难加新能力</span><span class="so">训练之间多了一种修检查点的手段</span><span class="item-meta"><span class="chip sm">神明</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>有研究称 Agent 不用梯度、直接改权重就能提升推理。这种“权重空间编程”（weight-space programming）到底能做到什么？</dd><dt>How<small>方法</small></dt><dd>先复查一个已发表的 MATH-500 改权重结果，再用 4 个 Agent 在 Qwen3.5 检查点上做 48 组配对编辑实验。</dd><dt>Result<small>结果</small></dt><dd>复查发现，把截断的回答关掉思考重试，原模型几乎追平改过的模型。Agent 能强制规则、抵抗没见过的攻击、修复训练故障，但新推理能力的证据有限；编辑效果随编辑者变强而提升，从 GPT-5.6 到 GPT-6 再到 GPT-6.3。只改一行输出层就能抑制复读，保留 96.6% 新答对的题。局限：只读了摘要。</dd><dt>Action<small>用处</small></dt><dd>做后训练时，检查点出问题不一定要回滚，可以试定点修复。读复查 MATH-500 的那一节就够了。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.44245" lang="en">When Agents Can Rewrite Model Weights</a>（arXiv 预印本），12-28</p>
+  </details>
+  <details class="item" id="p-rulersi">
+    <summary><span class="c">Ruler-SI 团队｜按噪声分配 Agent 自我改进的评测预算</span><span class="so">自我改进先分清真进步和评测噪声</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>自我改进的 Agent 每轮要判断新版本是否更好，评测噪声大时容易把随机波动当成进步，固定的评测预算要么浪费、要么不够。</dd><dt>How<small>方法</small></dt><dd>按观测到的分差和噪声自适应分配评测任务数：差的候选早淘汰，学一个门控在继续评测不会改变结论时停下，把预算留给接近的比较。</dd><dt>Result<small>结果</small></dt><dd>在 4 个优化器、4 个基准、2 个模型上，评测 token 省 35%，测试集收益与原生验证相当；同等预算下比固定预算多保住 21 个百分点的潜在收益。局限：只读了摘要。</dd><dt>Action<small>用处</small></dt><dd>自动调提示或 harness 时，接受新版本前先估一下评测噪声，样本数按分差定。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.43788" lang="en">Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement</a>（arXiv 预印本），12-27</p>
+  </details>
+  <details class="item" id="p-omniale">
+    <summary><span class="c">OmniALE 团队｜测得音视频专业任务最好也只得 62 分</span><span class="so">多模态 Agent 常卡在交不出合格成品</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>现有基准只考音视频问答或单点剪辑，测不出 Agent 能否独立完成声音和画面都要顾到的专业制作流程。</dd><dt>How<small>方法</small></dt><dd>88 个长程专业任务，覆盖 8 个领域；Agent 在统一的 GPU 环境里用专业媒体软件和 24 个本地专用模型，宿主机上的验证器做完整性检查、重新渲染工程、确定性指标和多模态评审。</dd><dt>Result<small>结果</small></dt><dd>17 种模型加 harness 的配置跑了三轮，排名第一的 Claude Opus 5.6 平均只有 62.34 分；70.5% 的零分来自交付物缺失或没过验证关，感知和理解仍是最大错误来源。局限：只读了摘要。</dd><dt>Action<small>用处</small></dt><dd>设计 Agent 任务的验收时，先检查“交付物在不在、能不能打开”，再评质量。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.48994" lang="en">Omni Agents' Last Exam</a>（arXiv 预印本），12-30</p>
+  </details>
+  <details class="item" id="p-lynic">
+    <summary><span class="c">LYNIC 团队｜用 5 亿条住院事件训练医疗世界模型</span><span class="so">一套患者表示，支撑上百种临床预测</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>问题</small></dt><dd>住院数据密集、时间不规则、类型杂，很难整合成一套能通用于各种临床任务的患者表示。</dd><dt>How<small>方法</small></dt><dd>用 149 万名患者 209 万次住院的 5.064 亿条临床事件自监督预训练，覆盖 5.3 万多个标准化概念和病历文本，预测下一个事件的时间和表示。</dd><dt>Result<small>结果</small></dt><dd>冻结的表示在两家医院 37074 名患者的 606 个预测和检索任务上都能用，覆盖表型分型、风险评估和院内外结局预测。局限：只读了摘要，没看到和现有模型的量化对比。</dd><dt>Action<small>用处</small></dt><dd>医疗数据团队可以参考“事件序列加文本”的统一表示做法。读任务族划分那一节就够了。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.47620" lang="en">Learning the dynamics of clinical trajectories during hospitalization</a>（arXiv 预印本），12-30</p>
+  </details>
+  </div>
+</section>
+
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-diffleak">桌面端上传</a>敏感仓库用独立 CLI 或 API key 模式，桌面 AI 工具进公司前自己抓一次包。</li>
+    <li><a href="#i-y2026">年度回顾</a>把“怎么验证 Agent 产出”列为团队的单独议题。</li>
+    <li><a href="#i-commure">医保申诉</a>理赔类 Agent 先提高首次提交准确率，核对对方是否禁止自动化来电。</li>
+    <li><a href="#i-agentpay">Agent 付款</a>设限额、收款方白名单和事后通知，协议写清出错时的争议流程。</li>
+    <li><a href="#i-labsec">实验室安全</a>自托管权重独立分区、轮换凭据、访问留审计日志。</li>
+    <li><a href="#i-pressure">情绪施压</a>患者问答评测加情绪施压脚本，按轮次统计越界率。</li>
+    <li><a href="#i-readiness">组织障碍</a>AI 推广到第三个职能前，先定每个 Agent 的负责人和评估人。</li>
+    <li><a href="#i-cardeal">对面是 Agent</a>报价和费用写成机器可读的明细。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（11 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-31</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-diffleak">ChatGPT 桌面端上传本地代码</a></td><td>隐私、AI 编程、安全</td><td class="num">78</td><td>Mooth；Traictory；Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">01-01</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-y2026">Simon Willison 的 2026 年回顾</a></td><td>Agent、AI 编程</td><td class="num">70</td><td>Simon Willison</td><td>建议入书</td></tr>
+      <tr><td class="num">12-30</td><td>医疗</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-commure">Commure 医保申诉 Agent</a></td><td>Agent、产品化</td><td class="num">73</td><td>Latent Space</td><td>建议入书</td></tr>
+      <tr><td class="num">12-31</td><td>金融</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-agentpay">AI 不经批准动用户的钱</a></td><td>支付、用户研究、权限</td><td class="num">69</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-31</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-grok5">Grok 5 与 River-1-Base</a></td><td>模型发布、算力</td><td class="num">64</td><td>River；SpaceXSI；Simon Willison；Latent Space</td><td>待定</td></tr>
+      <tr><td class="num">12-31</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-labsec">Anthropic 挡住类似攻击</a></td><td>安全</td><td class="num">62</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-09</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-fdalist">FDA SI 器械清单</a></td><td>监管</td><td class="num">61</td><td>FDA</td><td>建议入书</td></tr>
+      <tr><td class="num">12-30</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-pressure">情绪施压让患者端模型越界</a></td><td>评测、安全对齐</td><td class="num">60</td><td>medRxiv</td><td>待定</td></tr>
+      <tr><td class="num">12-30</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-marriott">万豪 AI 分配客房</a></td><td>产品化</td><td class="num">68</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">01-01</td><td>通用</td><td>产品</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-readiness">AI 用得越深组织障碍越多</a></td><td>用户研究、产业</td><td class="num">61</td><td>PYMNTS · AI</td><td>待定</td></tr>
+      <tr><td class="num">12-30</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-cardeal">车商遇上砍价 Agent</a></td><td>Agent、产业</td><td class="num">60</td><td>PYMNTS · AI</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
